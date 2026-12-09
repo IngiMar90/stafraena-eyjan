@@ -9,7 +9,7 @@ const all={};
 const el=id=>all[id]??=new E(id);
 class E{
  constructor(id){this.id=id;this.value=0;this.dataset={};this.attrs={};this.classList={add(){},remove(){},toggle(){}};this.listeners={};this.open=false;this.scrollTop=0}
- set innerHTML(x){this.h=x;if(this.id==='root'||this.id==='dialog'){const set=this.id==='root'?'live':'modal';rootData[set]={};for(const m of x.matchAll(/<(?:a|button|div|input|output|h2|p|span)\b[^>]*\bid="([^"]+)"[^>]*>/g)){const tag=m[0],i=m[1];rootData[set][i]=new E(i);rootData[set][i].disabled=/(?:\s)disabled(?:[\s=>])/.test(tag);for(const p of tag.matchAll(/data-([\w-]+)="([^"]*)"/g))rootData[set][i].dataset[p[1].replace(/-([a-z])/g,(_,l)=>l.toUpperCase())]=p[2];}}}
+ set innerHTML(x){this.h=x;if(this.id==='root'||this.id==='dialog'){const set=this.id==='root'?'live':'modal';rootData[set]={};for(const m of x.matchAll(/<(?:a|button|div|form|input|output|h2|p|span)\b[^>]*\bid="([^"]+)"[^>]*>/g)){const tag=m[0],i=m[1];rootData[set][i]=new E(i);rootData[set][i].disabled=/(?:\s)disabled(?:[\s=>])/.test(tag);for(const p of tag.matchAll(/data-([\w-]+)="([^"]*)"/g))rootData[set][i].dataset[p[1].replace(/-([a-z])/g,(_,l)=>l.toUpperCase())]=p[2];}}}
  get innerHTML(){return this.h||''}
  addEventListener(t,f){(this.listeners[t]??=[]).push(f)}
  click(){if(!this.disabled)for(const x of this.listeners.click||[])x({target:this})}
@@ -137,6 +137,28 @@ for(let c=0;c<6;c++){
 }
 assert.equal(demoCount,17);
 assert.equal(JSON.stringify(save),pristine);
+const untouched=JSON.stringify(save);
+workshop();
+assert(dialog.innerHTML.includes('Skráaverkstæðið'));
+dc('labLevel0');
+dc('labFile0');dc('labRename');assert.equal(lab.phase,'files');
+dc('labFile1');dc('labRename');assert.equal(lab.phase,'rename');
+get('labName').value='private example name';
+get('labRenameForm').onsubmit({preventDefault(){}});assert(!lab.done);
+get('labName').value=' Kort.PNG ';
+get('labRenameForm').onsubmit({preventDefault(){}});assert(lab.done);assert(dialog.innerHTML.includes('kort.png'));
+dc('labLevels');dc('labLevel1');
+dc('labFile3');dc('labCut');assert.equal(lab.clip,-1);
+dc('labFile0');dc('labCut');dc('labFolder1');dc('labPaste');assert(!lab.done);
+dc('labFolder0');dc('labPaste');assert(lab.done);
+dc('labLevels');dc('labLevel2');
+dc('labFile1');dc('labCut');dc('labFolder0');dc('labPaste');
+assert.equal(lab.phase,'collision');dc('labReplace');assert(!lab.done);
+dc('labBack');assert.equal(lab.phase,'files');dc('labPaste');dc('labKeep');
+assert(lab.done);assert(dialog.innerHTML.includes('viti-2.png'));assert(dialog.innerHTML.includes('Upprunalega viti.png'));
+dc('dialogClose');assert.equal(lab,null);
+assert.equal(JSON.stringify(save),untouched);
+console.log('PASS: 3 file workshops with wrong selection, wrong folder, collision, cancel and no save mutation');
 console.log('PASS: all 17 tutorial steps, wrong choices, and no changes to save data');
 console.log('PASS: 54 missions / '+steps+' scenes, correct and wrong paths, badges, individual drafts and mission replay');
 };

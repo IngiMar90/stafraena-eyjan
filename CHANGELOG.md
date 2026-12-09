@@ -2,6 +2,9 @@
 
 ## Í vinnslu
 
+- Skráaverkstæði: þrjár aukaæfingar í endurnefningu, færslu milli mappa og varðveislu tveggja skráa með sama nafni.
+- Stillingar fyrir stærri hnappa og meiri birtuskil.
+
 - Sex gagnvirk sýnidæmi með samtals 17 skrefum, aðgengileg á stöð og í verkefni. Sýnidæmi hafa engin áhrif á merki eða framvindu.
 
 - Beint upphaf í Höfninni fyrir nýja leikmenn.
