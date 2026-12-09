@@ -2,6 +2,8 @@
 
 ## Í vinnslu
 
+- Sex gagnvirk sýnidæmi með samtals 17 skrefum, aðgengileg á stöð og í verkefni. Sýnidæmi hafa engin áhrif á merki eða framvindu.
+
 - Beint upphaf í Höfninni fyrir nýja leikmenn.
 - Hvert verkefni hefur eigið val og má æfa aftur eftir að því lýkur.
 - Ólokin verkefni geymast hvert fyrir sig, líka þegar skipt er milli verkefna á sama stigi.

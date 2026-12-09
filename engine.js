@@ -66,8 +66,8 @@ function mapView(){
 function showLevels(i){save.last=i;go('levels')}
 function levelsView(){
  const c=chapters[save.last];root.innerHTML='<div class="panel success-hero">'+sprite(c.key,c.icon)+'<div><p class="eyebrow">Stöð '+(save.last+1)+'</p><h2>'+c.name+'</h2><p><strong>'+c.skill+'</strong></p><p class="narrative">'+c.story+'</p></div></div>'+
- '<section class="panel"><h3>Veldu stig</h3><div class="levels">'+levels.map(([s,n,d],i)=>'<button type="button" class="level-card" data-level="'+i+'"><span class="lvl">'+s+' '+n+'</span><span>'+d+'</span><span>'+count(save.last,i)+'/3 verkefni</span></button>').join('')+'</div><div class="foot">'+btn('mapback','🗺 Kort')+'</div></section>';
- bound('mapback',()=>go('map'));
+ '<section class="panel"><h3>Veldu stig</h3><div class="levels">'+levels.map(([s,n,d],i)=>'<button type="button" class="level-card" data-level="'+i+'"><span class="lvl">'+s+' '+n+'</span><span>'+d+'</span><span>'+count(save.last,i)+'/3 verkefni</span></button>').join('')+'</div><div class="foot">'+btn('demoOpen','▷ Sýnidæmi')+btn('mapback','🗺 Kort')+'</div></section>';
+ bound('mapback',()=>go('map'));bound('demoOpen',()=>tutorial(save.last));
  on('[data-level]',b=>{save.level=+b.dataset.level;go('missions')});
 }
 const missionIcons=['●','◆','★'];
@@ -85,9 +85,9 @@ function playView(){
  const c=chapters[r.c],t=games[scenario(r)](r);
  const dots=[0,1,2].map(i=>'<span class="dot '+(i===r.m?'current ':'')+(save.marks[mkey(r.c,r.l,i)]?'done':'')+'" aria-label="Verkefni '+(i+1)+(i===r.m?', núverandi':'')+'">'+(save.marks[mkey(r.c,r.l,i)]?'✓':i+1)+'</span>').join('');
  root.innerHTML='<section class="panel mission-head"><div class="breadcrumb">'+sprite(c.key,c.icon)+'<div><p class="eyebrow first">'+levels[r.l][1]+' · Verkefni '+(r.m+1)+' / 3'+(r.c===5?' · Skref '+(r.step+1)+' / '+finals[r.l].length:'')+'</p><h2>'+c.name+'</h2></div></div><div class="progress">'+dots+btn('mapback','🗺 Kort')+'</div></section>'+
- '<section class="panel guide" aria-label="Verkefnaleiðbeiningar">'+sprite('kilja','🤖')+'<div><div class="steps">'+t.path+'</div><h3>'+t.title+'</h3><p>'+t.instruction+'</p></div><div class="actions">'+(save.settings.coach?btn('hint','💡 Vísbending'):'')+btn('speak','🔊 Hlusta')+'</div>'+(save.settings.coach?'<div class="hint" id="hintbox" hidden style="grid-column:1/-1"></div>':'')+'</section>'+
+ '<section class="panel guide" aria-label="Verkefnaleiðbeiningar">'+sprite('kilja','🤖')+'<div><div class="steps">'+t.path+'</div><h3>'+t.title+'</h3><p>'+t.instruction+'</p></div><div class="actions">'+(save.settings.coach?btn('hint','💡 Vísbending'):'')+btn('speak','🔊 Hlusta')+btn('missionDemo','▷ Sýnidæmi')+'</div>'+(save.settings.coach?'<div class="hint" id="hintbox" hidden style="grid-column:1/-1"></div>':'')+'</section>'+
  '<section class="panel task" aria-label="Vinnusvæði">'+t.html+'<p id="flash" class="flash" aria-hidden="true" data-bad="'+r.bad+'">'+esc(r.message)+'</p></section>';
- bound('mapback',()=>go('map'));bound('speak',()=>say(t.title+'. '+t.instruction));bound('hint',()=>{save.used[mkey(r.c,r.l,r.m)]=true;const h=get('hintbox');h.hidden=false;h.textContent=t.hint;const el=root.querySelector('[data-hint]');if(el){el.classList.add('cue');el.scrollIntoView({block:'nearest',behavior:'instant'});}persist();announce(t.hint)});t.bind?.();
+ bound('mapback',()=>go('map'));bound('missionDemo',()=>{if(mediaTimer){haltMedia();rerender('missionDemo')}tutorial(tutorialStation(r))});bound('speak',()=>say(t.title+'. '+t.instruction));bound('hint',()=>{save.used[mkey(r.c,r.l,r.m)]=true;const h=get('hintbox');h.hidden=false;h.textContent=t.hint;const el=root.querySelector('[data-hint]');if(el){el.classList.add('cue');el.scrollIntoView({block:'nearest',behavior:'instant'});}persist();announce(t.hint)});t.bind?.();
 }
 function successView(){
  const r=save.current;if(!r){go('map');return}
@@ -97,7 +97,7 @@ function successView(){
  bound('nextMission',()=>startMission(r.c,r.l));bound('nextChapter',()=>showLevels(r.c+1));bound('otherMission',()=>{save.last=r.c;save.level=r.l;go('missions')});bound('picker',()=>showLevels(r.c));bound('mapback',()=>go('map'));
 }
 function paint(focus=false){document.body.classList.toggle('hide-narrative',!save.settings.narrative);if(save.view==='play')playView();else if(save.view==='levels')levelsView();else if(save.view==='missions')missionsView();else if(save.view==='success')successView();else mapView();persist();if(focus){window.scrollTo(0,0);const t=root.querySelector('h1,h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
-function modal(html){dialog.innerHTML=html;if(!dialog.open)dialog.showModal();bound('dialogClose',()=>dialog.close())}
+function modal(html){dialog.innerHTML=html;const heading=dialog.querySelector('h2');if(heading){if(!heading.id)heading.id='dialogHeading';dialog.setAttribute('aria-labelledby',heading.id)}if(!dialog.open)dialog.showModal();bound('dialogClose',()=>dialog.close())}
 function passport(){modal('<h2>Leiðangursbók</h2><p>Lokið á hverju stigi. Vistað aðeins hér í vafranum, ef hann leyfir.</p>'+chapters.map((c,i)=>'<details><summary>'+(chapterDone(i)?'🏅 ':'')+c.name+'</summary><ul>'+levels.map((l,j)=>'<li>'+l[1]+': '+count(i,j)+'/3; vísbending valin í '+[0,1,2].filter(m=>save.used[mkey(i,j,m)]).length+' verkefnum</li>').join('')+'</ul></details>').join('')+btn('dialogClose','Loka'))}
 function settings(){
  modal('<h2>Stillingar</h2><label><input id="sounds" type="checkbox" '+(!save.settings.silent?'checked':'')+'> Hljóðmerki við lok verkefnis</label><label><input id="stories" type="checkbox" '+(save.settings.narrative?'checked':'')+'> Sýna sögu</label><label><input id="hints" type="checkbox" '+(save.settings.coach?'checked':'')+'> Sýna hnapp fyrir vísbendingar</label><label><input id="auto" type="checkbox" '+(save.settings.auto?'checked':'')+'> Fara sjálfkrafa í næsta verkefni á sama stigi</label><p class="muted">Upplestur krefst íslenskrar raddar í tækinu.</p><h3>Veldu farartæki</h3><div class="actions rover-options">'+['rover','roverAlt'].map((n,i)=>btn('rover'+i,sprite(n)+'<span>Farartæki '+(i+1)+'</span>',false,'aria-pressed="'+(save.settings.rover===n)+'"')).join('')+'</div><p></p><div class="actions">'+btn('dialogClose','Til baka')+btn('resetProgress','Hreinsa framvindu')+'</div>');

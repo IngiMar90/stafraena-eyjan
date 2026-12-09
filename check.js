@@ -8,17 +8,17 @@ const rootData={};
 const all={};
 const el=id=>all[id]??=new E(id);
 class E{
- constructor(id){this.id=id;this.dataset={};this.attrs={};this.classList={add(){},remove(){},toggle(){}};this.listeners={};this.open=false;this.scrollTop=0}
- set innerHTML(x){this.h=x;if(this.id==='root'){rootData.live={};for(const m of x.matchAll(/<(?:a|button|div|input|p|span)\b[^>]*\bid="([^"]+)"[^>]*>/g)){const tag=m[0],i=m[1];rootData.live[i]=new E(i);rootData.live[i].disabled=/(?:\s)disabled(?:[\s=>])/.test(tag);for(const p of tag.matchAll(/data-([\w-]+)="([^"]*)"/g))rootData.live[i].dataset[p[1].replace(/-([a-z])/g,(_,l)=>l.toUpperCase())]=p[2];}}}
+ constructor(id){this.id=id;this.value=0;this.dataset={};this.attrs={};this.classList={add(){},remove(){},toggle(){}};this.listeners={};this.open=false;this.scrollTop=0}
+ set innerHTML(x){this.h=x;if(this.id==='root'||this.id==='dialog'){const set=this.id==='root'?'live':'modal';rootData[set]={};for(const m of x.matchAll(/<(?:a|button|div|input|output|h2|p|span)\b[^>]*\bid="([^"]+)"[^>]*>/g)){const tag=m[0],i=m[1];rootData[set][i]=new E(i);rootData[set][i].disabled=/(?:\s)disabled(?:[\s=>])/.test(tag);for(const p of tag.matchAll(/data-([\w-]+)="([^"]*)"/g))rootData[set][i].dataset[p[1].replace(/-([a-z])/g,(_,l)=>l.toUpperCase())]=p[2];}}}
  get innerHTML(){return this.h||''}
  addEventListener(t,f){(this.listeners[t]??=[]).push(f)}
  click(){if(!this.disabled)for(const x of this.listeners.click||[])x({target:this})}
  focus(){} scrollIntoView(){} setAttribute(k,v){this.attrs[k]=v}
  querySelector(q){return q==='h1,h2'?el('head'):null}
  querySelectorAll(q){const m=q.match(/^\[data-([\w-]+)\]$/);return m?Object.values(rootData.live||{}).filter(e=>m[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase()) in e.dataset):[]}
- showModal(){this.open=true}close(){this.open=false}
+ showModal(){this.open=true}close(){this.open=false;for(const f of this.listeners.close||[])f()}
 }
-const document={querySelector:q=>el(q.slice(1)),getElementById:id=>rootData.live?.[id]||el(id),addEventListener(){},body:el('body'),documentElement:el('html')};
+const document={querySelector:q=>el(q.slice(1)),getElementById:id=>rootData.modal?.[id]||rootData.live?.[id]||el(id),addEventListener(){},body:el('body'),documentElement:el('html')};
 const sb={document,window:{scrollTo(){}},localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},clearInterval(){},clearTimeout(){},setTimeout(){return 1},assert,console};
 const test = function(){
 const click=id=>{const e=rootData.live[id];assert(e,'missing '+id);e.click()};
@@ -103,6 +103,41 @@ assert(root.innerHTML.includes('Klárað · spila aftur'));
 startMission(0,0,2);
 assert.equal(save.current.m,2);
 assert.equal(save.current.finished,false);
+const pristine=JSON.stringify(save);
+assert.equal(tutorialStation({c:5,l:0,step:2}),1);
+assert.equal(tutorialStation({c:5,l:0,step:1}),5);
+const dc=id=>{assert(rootData.modal[id],id);rootData.modal[id].click()};
+let demoCount=0;
+for(let c=0;c<6;c++){
+ tutorial(c);
+ assert(dialog.open);
+ for(const spec of tutorialSteps[c]){
+  assert(get('demoNext').disabled);
+  if(spec.kind==='choice'){
+    dc('demoOpt'+((spec.ok+1)%spec.options.length));
+    assert(get('demoNext').disabled);
+    dc('demoOpt'+spec.ok);
+  }else if(spec.kind==='place'){
+    dc('demoSlot');assert(get('demoNext').disabled);
+    dc('demoFish');dc('demoSlot');
+    assert(get('demoSlot').textContent.includes('Mynd í reit'));
+  }else if(spec.kind==='scroll')dc('demoStar');
+  else if(spec.kind==='range'){
+    dc('demoCapture');assert(get('demoNext').disabled);
+    get('demoSeek').value=3;get('demoSeek').oninput();
+    assert.equal(get('demoFrame').textContent,'⭐');
+    dc('demoCapture');
+  }
+  assert(!get('demoNext').disabled);
+  dc('demoNext');
+  demoCount++;
+ }
+ assert(dialog.innerHTML.includes('Sýnidæmi lokið'));
+ dc('dialogClose');assert(!dialog.open);assert.equal(tutorialActive,null);
+}
+assert.equal(demoCount,17);
+assert.equal(JSON.stringify(save),pristine);
+console.log('PASS: all 17 tutorial steps, wrong choices, and no changes to save data');
 console.log('PASS: 54 missions / '+steps+' scenes, correct and wrong paths, badges, individual drafts and mission replay');
 };
 vm.runInNewContext(app+'\n('+test.toString()+')();',{...sb,rootData});
