@@ -9,6 +9,7 @@ from reportlab.platypus import Paragraph
 from reportlab.lib.utils import ImageReader
 from PIL import Image
 from html import escape
+from classroom_art import sprites, raster, PARTS, export
 p=Path(__file__).resolve().parent
 f='/usr/share/fonts/truetype/dejavu/'
 for name,path in [('Sans','DejaVuSans.ttf'),('SansB','DejaVuSans-Bold.ttf')]: pdfmetrics.registerFont(TTFont(name,f+path))
@@ -16,6 +17,8 @@ pdfmetrics.registerFontFamily('Sans',normal='Sans',bold='SansB',italic='Sans',bo
 pdfmetrics.registerFontFamily('SansB',normal='SansB',bold='SansB',italic='SansB',boldItalic='SansB')
 ink=HexColor('#102f35'); green=HexColor('#0e595a'); shade=HexColor('#e8f0eb'); sand=HexColor('#fcf3d8'); gray=HexColor('#62736d'); line=HexColor('#a0b4ad'); faded=HexColor('#f6f8f6')
 w,h=A4; l=46; rw=w-2*l
+export()
+arts=sprites()
 file=p/'delivery'/'Stafraena_eyjan_kennarahandbok.pdf'
 c=canvas.Canvas(str(file),pagesize=A4)
 c.setTitle('Stafræna eyjan | Kennarahandbók')
@@ -38,7 +41,7 @@ def head(n,k,title,subtitle):
  y=para(title,l,h-52,sz=26,leading=31,font='SansB')
  y=para(subtitle,l,y-8,sz=11.3,leading=15)
  c.setStrokeColor(line);c.line(l,38,w-l,38)
- c.setFont('Sans',8);c.setFillColor(gray);c.drawString(l,25,'Kennsluefni  •  Upplýsingatækni í sérdeild');c.drawRightString(w-l,25,str(n)+' / 6')
+ c.setFont('Sans',8);c.setFillColor(gray);c.drawString(l,25,'Kennsluefni  •  Upplýsingatækni í sérdeild');c.drawRightString(w-l,25,str(n)+' / 8')
  return y-19
 def section(t,y): return para(t,l,y,sz=15,leading=19,font='SansB',color=green)-5
 def card(t,body,y,bg=shade):
@@ -78,26 +81,26 @@ y=table(['Stöð','Færni í leik','Sama færni utan leiks'],[
  ],[120,192,rw-312],y,lambda j:30 if j==0 else 52)
 y=card('Af hverju þessar stöðvar?','Leikurinn tekur við af Músaleikjum og Tölvuleikjum: leit, nákvæmni og fleiri aðgerðir í röð eru viðmiðið. Stöðvarnar tengjast upplýsinga- og miðlalæsi, sköpun og miðlun, stafrænni borgaravitund og lausnaleit í Aðalnámskrá. Heimildir á bls. 5.',y)
 end()
-y=head(2,'Dagskrá','Heill skóladagur, stuttar lotur','5 klst. og 15 mín. með hléum, hádegi og verkefnum án skjás. Hliðraðu tímum eftir þörfum.')
+y=head(2,'Dagskrá','Heill skóladagur, stuttar lotur','08:30–14:30. Sex klukkustundir alls með pásum, hádegi og verkefnum án skjás.')
 rows=[
  ('08:30–08:45','Byrjun og val','Sýnið leiðangurinn. Prófið eina þekkta aðgerð og veljið stig.'),
  ('08:45–09:05','Höfnin','Finnið hlut á milli flipa og farið til baka.'),
- ('09:05–09:25','Án skjás','Raðið spjöldum: opna, leita, til baka (bls. 6).'),
- ('09:25–09:45','Hlé','Hreyfing, drykkur eða rólegt rými.'),
- ('09:45–10:05','Skjalageymslan','Finnið og forskoðið rétta skrá eftir fyrirmynd.'),
- ('10:05–10:25','Sama færni í Teams','Finnið hlutlausa æfingamynd í Niðurhali og hengið við.'),
- ('10:25–10:40','Hlé','Hvíld og val.'),
- ('10:40–11:00','Myndasmiðjan','Færið eða stækkið mynd. Leiðréttið eina breytingu.'),
- ('11:00–11:20','Án skjás','Raðið pappírsmyndum á glæru og látið félaga laga eina.'),
- ('11:20–12:05','Hádegi','Matur og útivera eða hvíld eftir venju.'),
- ('12:05–12:25','Miðlaturninn','Finnið ramma, setjið á hlé og berið saman við fyrirmynd.'),
- ('12:25–12:45','Hreyfing eða ró','Nemandi velur hlé sem hentar.'),
- ('12:45–13:05','Sendistöðin','Æfið öruggt val eða kannið fullyrðingu með heimild.'),
- ('13:05–13:25','Vitinn','Veljið lokaverk við hæfi; stoppið milli skrefa ef þarf.'),
- ('13:25–13:45','Sýning og upprifjun','Sýnið, bendið eða segið frá einni færni. Skráið framhald.')
+ ('09:05–09:35','Án skjás','Raðið spjöldum: opna, leita, til baka (bls. 6).'),
+ ('09:35–09:55','Hlé','Hreyfing, drykkur eða rólegt rými.'),
+ ('09:55–10:15','Skjalageymslan','Finnið og forskoðið rétta skrá eftir fyrirmynd.'),
+ ('10:15–10:35','Sama færni í Teams','Finnið hlutlausa æfingamynd í Niðurhali og hengið við.'),
+ ('10:35–10:55','Hlé','Hvíld og val.'),
+ ('10:55–11:15','Myndasmiðjan','Færið eða stækkið mynd. Leiðréttið eina breytingu.'),
+ ('11:15–11:40','Án skjás','Raðið pappírsmyndum á glæru og látið félaga laga eina.'),
+ ('11:40–12:30','Hádegi','Matur og útivera eða hvíld eftir venju.'),
+ ('12:30–12:50','Miðlaturninn','Finnið ramma, setjið á hlé og berið saman við fyrirmynd.'),
+ ('12:50–13:15','Hreyfing eða ró','Nemandi velur hlé sem hentar.'),
+ ('13:15–13:35','Sendistöðin','Æfið öruggt val eða kannið fullyrðingu með heimild.'),
+ ('13:35–13:55','Vitinn','Veljið lokaverk við hæfi; stoppið milli skrefa ef þarf.'),
+ ('13:55–14:30','Sýning og upprifjun','Sýnið eina færni. Prófið nýtt dæmi í pari; hafið hvíld og skjálaust val.')
 ]
 y=table(['Tími','Lota','Verk'],rows,[105,143,rw-248],y,32,9)
-y=card('Ef þið viljið 6 klst.','Bætið við 20 mín. til að endurtaka valinn kafla með nýju dæmi, 5 mín. hléi og 20 mín. í raunforriti eða við skjálaust verkefni. Eða skiptið þessu í sex kennslustundir, eina stöð í senn.',y,sand)
+y=card('Ef tíminn er 15–20 mínútur','Skiptið deginum upp í sex sjálfstæðar kennslulotur. Takið eina stöð í senn og byrjið næst á upprifjun. Veljið fá verkefni eftir þörfum; enginn þarf að ná öllum varahlutunum á einum degi.',y,sand)
 end()
 y=head(3,'Kennsluaðferð','Kenndu eitt skref í einu','Stutt fyrirmæli þýða ekki að verkefnið þurfi að vera einfalt frá upphafi til enda.')
 y=table(['Mín.','Kennari og nemandi'],[
@@ -108,14 +111,15 @@ y=table(['Mín.','Kennari og nemandi'],[
  ('3','<b>Sýnið hvað þið kunnið.</b> Nemandi bendir, framkvæmir eða útskýrir. Skráið næsta skref.')
  ],[63,rw-63],y,lambda j:28 if j==0 else 44)
 y=card('Stuðningur: byrjaðu á minnstu hjálp','Gefið nemandanum nægan biðtíma. Ef þarf: bendið á mynd/takka, segið eina vísbendingu, sýnið síðan aðeins skrefið sem vantar. Prófið aftur með minni aðstoð. Ekki fjarlægja hjálpartæki sem nemandinn notar annars sjálfstætt.',y)
-y=card('Veikari hóparnir','Byrjið á leiðsögn fyrir óþekkta aðgerð. Sýnið eitt tákn og merkingu þess. Byrjið t.d. á að finna mynd eða opna Niðurhal, ekki öllu ferlinu í einu. Ef lestur er erfiður má nota tákn, mynd af skjánum eða lesa upp lýsingarnar í Sendistöðinni.',y)
+y=card('Veikari hóparnir','Byrjið á leiðsögn fyrir óþekkta aðgerð. Sýnið eitt tákn og merkingu þess. Byrjið t.d. á að finna mynd eða opna Niðurhal, ekki öllu ferlinu í einu. Opnið valfrjálst <b>Sýnidæmi</b> eða notið myndræna röð á bls. 8. Í Sendistöðinni getur fullorðinn lesið valkostina upp.',y)
+y=card('Þrjár byrjunarleiðir fyrir veikari hópana','<b>Mynd og bending:</b> Skjalageymslan L1. Nemandi finnur mynd með spjaldi; fullorðinn opnar möppuna. <b>Leit og röð:</b> Höfnin L1. Nemandi finnur réttan flipa og fer til baka. <b>Leiðrétting:</b> Myndasmiðjan L1. Flytjið mynd á réttan stað og afturkallið eina breytingu. Veljið eftir færni, ekki eftir aldri.',y)
 y=card('Miðlungshópurinn','Byrjið á Æfingu eða Sjálfstætt í þekktri færni. Færið hana í Teams eða PowerPoint á sama tíma. Látið nemendur finna ranga skrá eða ranga stærð og laga sjálfir áður en þeir skila.',y,sand)
 end()
 y=head(4,'Útfærsla','Frá leik yfir í raunforrit','Spilamerki sýna hvað var klárað í leiknum. Þau sýna ekki ein og sér hvaða stuðningur þurfti eða hvort færni flyst yfir.')
 y=section('Prófaðu á einni nemendatölvu fyrirfram',y)
-y=para('Sæktu HTML-skrána og opnaðu hana í Chrome. Notaðu sömu leið í eitt skipti til að kanna hvort skólinn leyfir staðbundna HTML-skrá. Vefhlekkurinn er einkaaðgangur kennara. Athugaðu staðbundna vistun, valfrjálsan upplestur og hvort mús, snertiflötur eða lyklaborð hentar. Minnkaðu truflanir með heilskjá, hljóðlausum leik eða því að fela söguna.',l,y)-17
+y=para('Sæktu HTML-skrána og opnaðu hana í Chrome. Notaðu sömu leið í eitt skipti til að kanna hvort skólinn leyfir staðbundna HTML-skrá. Vefhlekkurinn er einkaaðgangur kennara. Athugaðu staðbundna vistun, valfrjálsan upplestur og hvort mús, snertiflötur eða lyklaborð hentar. Prófaðu heilskjá, hljóðlausan leik, stærri hnappa, meiri birtuskil eða slökktu á lokahreyfingu. <b>Halda áfram</b> opnar síðasta verkefni.',l,y)-17
 y=section('Tilbúið yfirfærsluverkefni: ein mynd í Teams',y)
-y=para('<b>Undirbúningur:</b> Settu meðfylgjandi tvær æfingamyndir í <b>Niðurhal</b> fyrirfram. Opnaðu Teams-æfingaverkefni svo leiðin inn í Teams verði ekki annað próf. Sýndu nemandanum viðmiðunarmynd.<br/><br/><b>Nemandi:</b> Opnaðu <b>Bæta við vinnu</b> eða sambærilegan hnapp. Opnaðu <b>Niðurhal</b>. Veldu réttu myndina. Athugaðu viðhengið og veldu <b>Skila</b> ef þetta er æfingaverkefni sem má skila. Heiti hnappa geta verið öðruvísi í ykkar viðmóti.',l,y)-17
+y=para('<b>Undirbúningur:</b> Settu meðfylgjandi æfingamyndir (viti.png, hofn.png og kort.png) í <b>Niðurhal</b> fyrirfram. Opnaðu Teams-æfingaverkefni svo leiðin inn í Teams verði ekki annað próf. Sýndu nemandanum viðmiðunarmynd.<br/><br/><b>Nemandi:</b> Opnaðu <b>Bæta við vinnu</b> eða sambærilegan hnapp. Opnaðu <b>Niðurhal</b>. Veldu réttu myndina. Athugaðu viðhengið og veldu <b>Skila</b> ef þetta er æfingaverkefni sem má skila. Heiti hnappa geta verið öðruvísi í ykkar viðmóti.',l,y)-17
 y=section('Athugunarblað',y)
 y=para('<b>S</b> sjálfstætt með venjulegum hjálpartækjum · <b>V</b> sjálfvalin vísbending · <b>B</b> bending eða orð frá fullorðnum · <b>F</b> eftir fyrirmynd · <b>–</b> ekki reynt',l,y)-11
 y=table(['Kóði','Markmið','Fyrst','Nýtt dæmi','Raunforrit','Næsta skref'],[
@@ -157,5 +161,54 @@ for j,(name,cap) in enumerate(cards):
    c.drawCentredString(x+cw/2,top-63,{'signpause':'Ⅱ','signback':'↶','signhelp':'?'}[name])
  c.setFillColor(ink);c.setFont('SansB',11);c.drawCentredString(x+cw/2,top-110,cap)
 c.setFillColor(gray);c.setFont('Sans',8.5);c.drawString(l,93,'Dæmi án skjás: opna → leita → til baka. Félagi bendir á merkin í réttri röð.')
+end()
+y=head(7,'Miðlungshópur','Viðgerðarskýrsla í PowerPoint','Tvær 15–20 mínútna lotur. Námsmarkmið: setja inn mynd, leiðrétta breytingu og skila réttri skrá.')
+y=card('Fyrir tímann','Settu viti.png, hofn.png og kort.png í Niðurhal. Útbúðu tóma PowerPoint-kynningu ef tíminn er stuttur og notaðu hlutlaust æfingaverkefni í Teams. Sýndu útkomuna: tvær glærur og rétt viðhengi.',y)
+y=table(['Hvenær','Nemandi gerir','Merki um færni'],[
+ ('Lota 1','Spilaðu Myndasmiðjuna á Æfingu. Opnaðu kynningu. Skrifaðu „Viðgerð vitans“ á fyrstu glæru. Settu viti.png á aðra glæru.','Velur rétta mynd úr þremur skrám.'),
+ ('Lota 1','Færðu myndina á miðja glæruna. Breyttu stærð með horni. Prófaðu eina ranga breytingu og lagaðu hana með Ctrl+Z.','Færir, stækkar og afturkallar án þess að eyða mynd.'),
+ ('Lota 2','Skrifaðu eina setningu um viðgerðina. Gefðu kynningunni nafnið Vitinn. Sæktu afrit eða finndu skrána í OneDrive, eftir uppsetningu skólans.','Getur fundið skrána aftur eftir heiti.'),
+ ('Lota 2','Hengdu kynninguna við æfingaverkefnið. Berðu heiti við fyrirmynd áður en þú skilar.','Athugar heiti; lagar rangt viðhengi áður en skilað er.')
+ ],[69,263,rw-332],y,lambda j:29 if j==0 else 90,9.5)
+y=card('Auðveldara / erfiðara','<b>Auðveldara:</b> Notið eina tilbúna glæru. Nemandi finnur mynd og færir hana. <b>Erfiðara:</b> Látið nemanda finna rangt vistuð afrit, halda báðum útgáfum og velja rétta skrá. Í Word má þjálfa sömu færni með fyrirsögn, mynd og einni setningu.',y,sand)
+end()
+y=head(8,'Nemandaspjald','Finndu mynd · hengdu við','Sýndu eina mynd í einu ef þarf. Hyljið næstu reiti þar til skrefið er búið.')
+def tile(n,heading,x,top,art,shape):
+ tw=(rw-12)/2; ht=150
+ c.setStrokeColor(ink);c.setLineWidth(1.1);c.roundRect(x,top-ht,tw,ht,9,stroke=1,fill=0)
+ c.setFillColor(green);c.circle(x+23,top-23,14,fill=1,stroke=0)
+ c.setFont('SansB',13);c.setFillColor(white);c.drawCentredString(x+23,top-28,str(n))
+ mid=x+tw/2; cy=top-70
+ if art:
+  c.drawImage(ImageReader(raster(arts[art])),mid-47,cy-47,94,94,mask='auto')
+ else:
+  c.setStrokeColor(ink);c.setLineWidth(5);c.setLineCap(1)
+  if shape=='clip':
+   q=c.beginPath();q.moveTo(mid+23,cy+14);q.lineTo(mid-3,cy-22)
+   q.curveTo(mid-15,cy-39,mid-40,cy-23,mid-26,cy-4)
+   q.lineTo(mid+2,cy+29);q.curveTo(mid+16,cy+46,mid+39,cy+29,mid+25,cy+13)
+   q.lineTo(mid-1,cy-17);q.curveTo(mid-10,cy-29,mid-23,cy-21,mid-16,cy-11)
+   q.lineTo(mid+6,cy+13);c.drawPath(q,stroke=1,fill=0)
+  elif shape=='folder':
+   q=c.beginPath();q.moveTo(mid-33,cy-24);q.lineTo(mid-33,cy+25)
+   q.lineTo(mid-7,cy+25);q.lineTo(mid+1,cy+17);q.lineTo(mid+33,cy+17)
+   q.lineTo(mid+33,cy-24);q.close();c.setFillColor(sand);c.drawPath(q,stroke=1,fill=1)
+   c.line(mid,cy+6,mid,cy-12);c.line(mid,cy-12,mid-7,cy-5);c.line(mid,cy-12,mid+7,cy-5)
+  else:
+   c.roundRect(mid-33,cy-28,66,57,7,fill=0,stroke=1)
+   c.line(mid-19,cy-3,mid-4,cy-15);c.line(mid-4,cy-15,mid+20,cy+12)
+  c.setLineWidth(1);c.setLineCap(0)
+ c.setFillColor(ink);c.setFont('SansB',13);c.drawCentredString(mid,top-131,heading)
+tw=(rw-12)/2
+tile(1,'Bættu við skrá',l,y,None,'clip')
+tile(2,'Opnaðu Niðurhal',l+tw+12,y,None,'folder')
+tile(3,'Veldu myndina',l,y-163,'beacon',None)
+tile(4,'Athugaðu viðhengið',l+tw+12,y-163,None,'check')
+yy=y-342
+yy=section('Varahlutir vitans',yy)
+for i,k in enumerate(PARTS):
+ d=70;x=l+i*rw/6+(rw/6-d)/2
+ c.drawImage(ImageReader(raster(arts[k])),x,yy-73,d,d,mask='auto')
+yy=para('Kennari: Byrjið með viti.png og eitt rangt svar. Kannaðu fyrst hvort nemandinn finnur og velur myndina. Bættu við „Skila“ í Teams síðar þegar það er námsmarkmiðið.',l,yy-86,sz=9.6)
 end()
 c.save()

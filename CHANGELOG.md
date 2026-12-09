@@ -1,5 +1,10 @@
 # Þróun Stafrænu eyjunnar
 
+## Kennslupakki
+
+- Sex klukkustunda dagskrá með hléum, stuttar lotur, myndspjöld fyrir lestrarlitla nemendur og tvær PowerPoint/Teams-lotur fyrir miðlungshóp.
+- Þrjár hlutlausar æfingamyndir og 19 sprites úr leiknum; pack.py setur allt saman í ZIP með leik án nettengingar.
+
 ## Viðgerð vitans
 
 - Sex sérteiknaðir varahlutir, myndræn birgðaskrá og gagnvirkur lokakafli. Þrjú verkefni á einu stigi gefa hlut; ný og eldri framvinda nýtist og ekkert stig er læst.
