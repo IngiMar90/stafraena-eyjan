@@ -6,7 +6,7 @@ Myndrænn kennsluleikur á íslensku: sex stöðvar, þrjú stig á stöð og þ
 
 Sæktu eða klónaðu þetta safn og opnaðu **dist/index.html** í Chrome. Notaðu **Skrár → Niðurhal** á Chromebook. Staðbundin HTML-skrá gæti þurft leyfi á stýrðum skólatækjum. Leikurinn þarfnast ekki nets, reiknings eða viðbóta. Námsframvinda er vistuð í núverandi vafra ef hann leyfir. Engum upplýsingum er safnað eða miðlað af leiknum.
 
-Skráaverkstæðið æfir endurnefningu, færslu og varðveislu tveggja útgáfa. Stillingar bjóða stærri hnappa og meiri birtuskil. Safna má sex myndrænum varahlutum og kveikja sjálfur á vitanum. Ekkert er læst: velja má ólík stig á hverri stöð. Hægt er að slökkva á lokahreyfingunni. Nýr leikmaður getur byrjað strax á Höfninni. Einnig má velja stöð, stig, verkefni og endurspila. Sýnidæmi er valfrjáls æfing í 2–3 skrefum sem breytir ekki framvindu. Leikurinn er hugsaður fyrir stuttar 15–20 mínútna lotur, ekki langa skjásetu eða að klára allt sama dag.
+Skráaverkstæðið æfir endurnefningu, færslu og varðveislu tveggja útgáfa. Stillingar bjóða stærri hnappa og meiri birtuskil. Myndasmiðjan býður bæði drátt og val með hnöppum. Upplestur krefst íslenskrar raddar sem er uppsett á tækinu. Safna má sex myndrænum varahlutum og kveikja sjálfur á vitanum. Ekkert er læst: velja má ólík stig á hverri stöð. Hægt er að slökkva á lokahreyfingunni. Nýr leikmaður getur byrjað strax á Höfninni. Einnig má velja stöð, stig, verkefni og endurspila. Sýnidæmi er valfrjáls æfing í 2–3 skrefum sem breytir ekki framvindu. Leikurinn er hugsaður fyrir stuttar 15–20 mínútna lotur, ekki langa skjásetu eða að klára allt sama dag.
 
 ## Að kenna með leiknum
 

@@ -1,5 +1,10 @@
 # Þróun Stafrænu eyjunnar
 
+## Færsla án dráttar
+
+- Mynd í reit má færa með hnappi og vali á nýjum reit. Stærðin helst og Ctrl+Z gengur til baka.
+- Upplestur notar eingöngu íslenska rödd sem er uppsett á tækinu.
+
 ## Kennslupakki
 
 - Sex klukkustunda dagskrá með hléum, stuttar lotur, myndspjöld fyrir lestrarlitla nemendur og tvær PowerPoint/Teams-lotur fyrir miðlungshóp.

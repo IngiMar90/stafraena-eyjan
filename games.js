@@ -1,7 +1,7 @@
 const initial={
  dock:()=>({tab:0,seq:0,detail:-1,scroll:0,returning:false}),
  files:()=>({view:'folders',folder:-1,sub:-1,selected:-1,downloaded:false,chosen:-1,filter:false}),
- art:r=>{const d=artData(r);return {selected:-1,slots:d.repair?d.target.slice():[null,null,null],sizes:d.repair?d.targetSizes.slice():[0,0,0],history:[],fixed:false,repair:d.repair,resize:false}},
+ art:r=>{const d=artData(r);return {selected:-1,slots:d.repair?d.target.slice():[null,null,null],sizes:d.repair?d.targetSizes.slice():[0,0,0],history:[],fixed:false,repair:d.repair,resize:false,from:-1}},
  media:()=>({pos:0,captured:0}),
  safe:()=>({phase:0,open:-1,verified:false}),
  copy:()=>({selected:-1,clip:-1,pasted:[],active:0})
@@ -105,22 +105,25 @@ const sizeLabel=['Lítil','Miðlungs','Stór'];
 const iconSize=(g,z)=>'<span class="size'+z+'" aria-hidden="true">'+g+'</span><span class="visually-hidden">'+label(g)+' '+sizeLabel[z]+'</span>';
 function art(r){
  const s=r.state,d=artData(r),match=i=>s.slots[i]===d.target[i]&&s.sizes[i]===d.targetSizes[i],next=d.target.findIndex((_,i)=>i<d.n&&!match(i));
+ const moving=Number.isInteger(s.from)&&s.from>=0&&s.from<d.n&&s.slots[s.from]!==null;
  const needUndo=s.repair&&s.fixed&&s.history.length>0;
  const hint=s.repair&&!s.fixed?'Smelltu á Prófa breytingu. Svo skaltu afturkalla hana.':needUndo?'Veldu Afturkalla eða ýttu á Ctrl+Z.':next<0?'Berðu saman við sýnidæmið og ýttu á Athuga.':s.slots[next]!==d.target[next]?'Veldu '+label(d.pool[d.target[next]])+' og færðu í reit '+(next+1)+'.':'Veldu reit '+(next+1)+' og stilltu stærð: '+sizeLabel[d.targetSizes[next]]+'.';
- const drawings=(arr,sz)=>arr.slice(0,d.n).map((v,i)=>'<span class="slot '+(arr===s.slots&&match(i)?'matches':'')+'" '+(arr===s.slots?'data-zone="'+i+'"':'')+'><small>'+ (i+1)+'</small>'+
+ const drawings=(arr,sz)=>arr.slice(0,d.n).map((v,i)=>'<span class="slot '+(arr===s.slots?(match(i)?'matches ':'')+(moving&&s.from===i?'move-source':''):'')+'" '+(arr===s.slots?'data-zone="'+i+'"':'')+'><small>'+ (i+1)+'</small>'+
   (arr===s.slots?btn('slot'+i,v===null?'＋':iconSize(d.pool[v],sz[i]),next===i,'data-slot="'+i+'" aria-label="Reitur '+(i+1)+(v===null?', auður':', '+label(d.pool[v])+' '+sizeLabel[sz[i]])+'"'):(v===null?'＋':iconSize(d.pool[v],sz[i])))+'</span>').join('');
  const workspace='<div class="layout-grid"><div><h3>🎯 Fyrirmynd</h3><div class="board" style="grid-template-columns:repeat('+d.n+',minmax(0,1fr))">'+drawings(d.target,d.targetSizes)+'</div></div><div><h3>🖼 Þín mynd</h3><div class="board" style="grid-template-columns:repeat('+d.n+',minmax(0,1fr))">'+drawings(s.slots,s.sizes)+'</div></div></div>';
  const palette=s.repair?'':'<div class="foot"><div class="options" aria-label="Myndir">'+d.pool.map((g,i)=>btn('art'+i,'<span class="bigicon" aria-hidden="true">'+g+'</span>',next>=0&&d.target[next]===i&&s.slots[next]!==i,'data-art="'+i+'" aria-label="Velja '+label(g)+'" aria-pressed="'+(s.selected===i)+'" class="'+(s.selected===i?'selected':'')+'"')).join('')+'</div></div>';
- const resize=s.resize!==false&&!needUndo&&s.slots[s.resize]!==null?'<div class="mock-file" style="margin-top:.65rem"><strong>Reitur '+(s.resize+1)+' · Stærð</strong><div class="options">'+sizeLabel.map((n,i)=>btn('sz'+i,'<span aria-hidden="true" class="size'+i+'">■</span> '+n,next===s.resize&&i===d.targetSizes[next],'data-size="'+i+'" aria-pressed="'+(s.sizes[s.resize]===i)+'"')).join('')+'</div></div>':'';
+ const resize=!moving&&Number.isInteger(s.resize)&&s.resize>=0&&s.resize<d.n&&!needUndo&&s.slots[s.resize]!==null?'<div class="mock-file" style="margin-top:.65rem"><strong>Reitur '+(s.resize+1)+' · Stærð</strong><div class="options">'+sizeLabel.map((n,i)=>btn('sz'+i,'<span aria-hidden="true" class="size'+i+'">■</span> '+n,next===s.resize&&i===d.targetSizes[next],'data-size="'+i+'" aria-pressed="'+(s.sizes[s.resize]===i)+'"')).join('')+btn('moveToken','✥ Færa úr reit')+'</div></div>':'';
  return{path:'✥ Færa  ·  ⤢ Stækka  ·  ↶ Afturkalla',title:s.repair?'Lagaðu skemmd með Afturkalla':'Settu myndirnar upp eins og á fyrirmyndinni',
  instruction:s.repair?'Prófaðu breytingu. Notaðu svo Afturkalla (Ctrl+Z) þar til myndin er eins og áður.':'Dragðu myndir í reiti, eða veldu mynd og veldu reit. Smelltu aftur á mynd í reit til að breyta stærð.',
- hint,html:workspace+palette+resize+'<div class="foot">'+(s.repair?btn('glitch','⚠ Prófa breytingu',!s.fixed,s.fixed?'disabled':''):'')+
+ hint,html:workspace+palette+resize+(moving?'<div class="actions move-prompt"><strong>✥ Veldu nýjan reit</strong>'+btn('cancelMove','Hætta við')+'</div>':'')+'<div class="foot">'+(s.repair?btn('glitch','⚠ Prófa breytingu',!s.fixed,s.fixed?'disabled':''):'')+
  btn('undo','↶ Afturkalla',needUndo,s.history.length?'':'disabled')+btn('artCheck','✓ Athuga',next<0&&(!s.repair||s.fixed&&!s.history.length))+'</div>',
  bind(){
   const before=()=>{s.history.push({slots:s.slots.slice(),sizes:s.sizes.slice()});if(s.history.length>30)s.history.shift()};
-  const place=(i,v,from=-1)=>{if(s.repair||(!Number.isInteger(v))||v<0||v>=d.pool.length)return;before();if(from>=0&&from!==i){[s.slots[from],s.slots[i]]=[s.slots[i],s.slots[from]];[s.sizes[from],s.sizes[i]]=[s.sizes[i],s.sizes[from]]}else{s.slots[i]=v;s.sizes[i]=0}s.selected=-1;s.resize=i;r.message='';rerender('slot'+i)};
-  on('[data-art]',b=>{s.selected=+b.dataset.art;s.resize=false;r.message='';rerender(b.id);flash('✓ Mynd valin. Veldu reit.')});
-  on('[data-slot]',b=>{const i=+b.dataset.slot;if(s.selected>=0){place(i,s.selected);return}if(s.slots[i]!==null&&!s.repair){s.resize=i;r.message='';rerender('sz'+s.sizes[i])}});
+  const place=(i,v,from=-1)=>{if(from===i||s.repair||(!Number.isInteger(v))||v<0||v>=d.pool.length)return;before();if(from>=0&&from!==i){[s.slots[from],s.slots[i]]=[s.slots[i],s.slots[from]];[s.sizes[from],s.sizes[i]]=[s.sizes[i],s.sizes[from]]}else{s.slots[i]=v;s.sizes[i]=0}s.selected=-1;s.from=-1;s.resize=i;r.message='';rerender('slot'+i)};
+  on('[data-art]',b=>{s.selected=+b.dataset.art;s.from=-1;s.resize=false;r.message='';rerender(b.id);flash('✓ Mynd valin. Veldu reit.')});
+  on('[data-slot]',b=>{const i=+b.dataset.slot;if(moving){if(s.from===i){s.from=-1;rerender('slot'+i)}else place(i,s.slots[s.from],s.from);return}if(s.selected>=0){place(i,s.selected);return}if(s.slots[i]!==null&&!s.repair){s.resize=i;r.message='';rerender('sz'+s.sizes[i])}});
+  bound('moveToken',()=>{s.from=s.resize;s.selected=-1;r.message='';rerender('slot'+s.from);announce('Veldu nýjan reit.')});
+  bound('cancelMove',()=>{const from=s.from;s.from=-1;rerender('slot'+from)});
   on('[data-size]',b=>{const i=+b.dataset.size;if(s.sizes[s.resize]!==i){before();s.sizes[s.resize]=i;r.message='';rerender('sz'+i)}});
   if(!s.repair){
    root.querySelectorAll('[data-art],[data-slot]').forEach(b=>{
@@ -131,7 +134,7 @@ function art(r){
      if(v===null)return;
      const x=e.clientX,y=e.clientY,pid=e.pointerId;let token=null,over=null;
      b.setPointerCapture(pid);
-     const clear=()=>{token?.remove();over?.classList.remove('over');b.removeEventListener('pointermove',move);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',clear)};
+     const clear=()=>{token?.remove();over?.classList.remove('over');b.removeEventListener('pointermove',move);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',clear);b.removeEventListener('lostpointercapture',clear)};
      const zone=ev=>document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-zone]');
      const move=ev=>{
       if(ev.pointerId!==pid)return;
@@ -140,12 +143,12 @@ function art(r){
       const z=zone(ev);if(z!==over){over?.classList.remove('over');over=z;over?.classList.add('over')}
      };
      const up=ev=>{if(ev.pointerId!==pid)return;const z=token?zone(ev):null,moved=!!token;clear();if(!moved)return;ev.preventDefault();b.addEventListener('click',q=>q.stopImmediatePropagation(),{capture:true,once:true});if(z)place(+z.dataset.zone,v,from);else setTimeout(()=>{if(document.contains(b))rerender(b.id)},0)};
-     b.addEventListener('pointermove',move);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',clear);
+     b.addEventListener('pointermove',move);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',clear);b.addEventListener('lostpointercapture',clear);
     });
    });
   }
   bound('glitch',()=>{if(s.fixed)return;before();[s.slots[0],s.slots[1]]=[s.slots[1],s.slots[0]];if(r.l===2){before();s.sizes[d.n-1]=(s.sizes[d.n-1]+1)%3;}s.fixed=true;rerender('undo');flash('Myndin breyttist. Prófaðu að afturkalla.')});
-  bound('undo',()=>{const prev=s.history.pop();if(!prev)return;s.slots=prev.slots;s.sizes=prev.sizes;r.message='';rerender(s.history.length?'undo':'artCheck');flash('✓ Ein breyting afturkölluð.')});
+  bound('undo',()=>{const prev=s.history.pop();if(!prev)return;s.slots=prev.slots;s.sizes=prev.sizes;s.from=-1;r.message='';rerender(s.history.length?'undo':'artCheck');flash('✓ Ein breyting afturkölluð.')});
   bound('artCheck',()=>{if(s.repair&&!s.fixed){again('Prófaðu breytingu fyrst.');return}if(next>=0||needUndo){again('Einn eða fleiri reitir passa ekki enn. Athugaðu líka stærð.');return}completed()});
  }};
 }
