@@ -1,7 +1,18 @@
 # Stafræna eyjan
 
-Kennsluleikur á íslensku, 6 stöðvar, 3 stig á stöð, 3 verkefni á stigi. Sjálfgefinn hljóðlaus. Framvinda er staðbundin í vafra og enginn ytri gagnasöfnunarkóði er í leiknum.
+Myndrænn kennsluleikur á íslensku: sex stöðvar, þrjú stig á stöð og þrjú verkefni á stigi. Hjálpaðu Kilju að koma vitanum í lag. Sjálfgefið er hljóðlaust; enginn tími er tekinn og mistök kosta ekki stig.
 
-- Opna má dist/index.html beint eða hýsa möppuna dist á vefþjóni. HTML-skráin inniheldur JS, CSS og sprites og þarf ekki net.
-- python3 build.py býr einingarnar saman. node check.js prófar allar 54 leiðir og 84 undirsvið.
-- Kennarahandbók, áætlun, myndspjöld og æfingamyndir eru í kennslupakkanum. Leiðbeiningar í PDF.
+## Að prófa leikinn
+
+Sæktu eða klónaðu þetta safn og opnaðu **dist/index.html** í Chrome. Notaðu **Skrár → Niðurhal** á Chromebook. Staðbundin HTML-skrá gæti þurft leyfi á stýrðum skólatækjum. Leikurinn þarfnast ekki nets, reiknings eða viðbóta. Námsframvinda er vistuð í núverandi vafra ef hann leyfir. Engum upplýsingum er safnað eða miðlað af leiknum.
+
+Nýr leikmaður getur byrjað strax á Höfninni. Einnig má velja stöð, stig, verkefni og endurspila. Leikurinn er hugsaður fyrir stuttar 15–20 mínútna lotur, ekki langa skjásetu eða að klára allt sama dag.
+
+## Að þróa
+
+- **python3 build.py** sameinar shell.html, sprites.js, engine.js og games.js í dist/index.html.
+- **python3 verify.py** sannreynir sjálfstæða HTML-skrá og keyrir prófin í check.js (Python 3 og Node).
+- **guide.py** býr til kennarahandbók og myndspjöld (ReportLab, Pillow og DejaVu Sans).
+- Sjá [breytingaskrá](CHANGELOG.md).
+
+Færnin á að flytjast yfir í alvöru forrit. Prófaðu að nemendur geti t.d. fundið sömu mynd í Skrám og hengt hana við æfingaverkefni í Teams eftir fyrstu lotu í Skjalageymslunni.
