@@ -11,12 +11,12 @@ class E{
  constructor(id){this.id=id;this.value=0;this.dataset={};this.attrs={};this.classList={add(){},remove(){},toggle(){}};this.listeners={};this.open=false;this.scrollTop=0}
  set innerHTML(x){this.h=x;if(this.id==='root'||this.id==='dialog'){const set=this.id==='root'?'live':'modal';rootData[set]={};for(const m of x.matchAll(/<(?:a|button|div|form|input|output|h2|p|span)\b[^>]*\bid="([^"]+)"[^>]*>/g)){const tag=m[0],i=m[1];rootData[set][i]=new E(i);rootData[set][i].disabled=/(?:\s)disabled(?:[\s=>])/.test(tag);for(const p of tag.matchAll(/data-([\w-]+)="([^"]*)"/g))rootData[set][i].dataset[p[1].replace(/-([a-z])/g,(_,l)=>l.toUpperCase())]=p[2];}}}
  get innerHTML(){return this.h||''}
- addEventListener(t,f){(this.listeners[t]??=[]).push(f)}
+ addEventListener(t,f,opt){(this.listeners[t]??=[]).push(f);if(opt?.once)(this.once??=new Set()).add(f)}
  click(){if(!this.disabled)for(const x of this.listeners.click||[])x({target:this})}
  focus(){} scrollIntoView(){} setAttribute(k,v){this.attrs[k]=v}
  querySelector(q){return q==='h1,h2'?el('head'):null}
  querySelectorAll(q){const m=q.match(/^\[data-([\w-]+)\]$/);return m?Object.values(rootData.live||{}).filter(e=>m[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase()) in e.dataset):[]}
- showModal(){this.open=true}close(){this.open=false;for(const f of this.listeners.close||[])f()}
+ showModal(){this.open=true}close(){this.open=false;for(const f of this.listeners.close||[]){if(this.once?.delete(f))this.listeners.close=this.listeners.close.filter(g=>g!==f);f()}}
 }
 const document={querySelector:q=>el(q.slice(1)),getElementById:id=>rootData.modal?.[id]||rootData.live?.[id]||el(id),addEventListener(){},body:el('body'),documentElement:el('html')};
 const sb={document,window:{scrollTo(){}},localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},clearInterval(){},clearTimeout(){},setTimeout(){return 1},assert,console};
@@ -78,6 +78,22 @@ for(let c=0;c<6;c++)for(let l=0;l<3;l++)for(let m=0;m<3;m++){
 }
 assert.equal(Object.keys(save.marks).length,54);
 assert.equal(badgeCount(),6);
+assert(!beaconLit());
+save=fresh();go('map');click('repair');
+assert(dialog.innerHTML.includes('0 / 6 varahlutir'));assert(!rootData.modal.beaconSwitch);
+rootData.modal.part1.click();assert.equal(save.view,'levels');assert.equal(save.last,1);
+const oldMarks={[mkey(0,0,0)]:true,[mkey(0,1,1)]:true,[mkey(0,2,2)]:true};
+save={...fresh(),marks:oldMarks};assert.equal(badgeCount(),0);
+for(let c=0;c<6;c++)for(let m=0;m<3;m++)save.marks[mkey(c,c%3,m)]=true;
+go('map');click('repair');
+assert(dialog.innerHTML.includes('6 / 6 varahlutir'));assert(!beaconLit());
+rootData.modal.part2.click();assert(dialog.innerHTML.includes('Ljósalinsa'));
+rootData.modal.beaconBack.click();rootData.modal.beaconSwitch.click();
+assert(beaconLit());assert(JSON.parse(localStorage.getItem(key)).lit);assert(dialog.innerHTML.includes('beacon-new'));
+rootData.modal.finaleMap.click();assert.equal(save.view,'map');
+click('repair');rootData.modal.beaconSwitch.click();assert(!dialog.innerHTML.includes('beacon-new'));dialog.close();
+assert.equal(new Set(parts.map(([art])=>art)).size,6);
+console.log('PASS: mixed-level story rewards, missing-part routing, finale, persistence and no repeat animation');
 save=fresh();startMission(0,1,0);
 save.current.state.tab=2;showLevels(1);rootData.live['fake']=null;
 const old=save.current;save.drafts['0-1']=old;

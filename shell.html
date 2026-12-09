@@ -15,6 +15,17 @@ main{max-width:1180px;margin:auto;padding:1rem 1.2rem 2rem}.hero{border:2px soli
 .high-contrast .panel,.high-contrast .tile,.high-contrast .demo-goal,.high-contrast .goal,.high-contrast .mapbtn,.high-contrast .mock-file,.high-contrast .slot,.high-contrast .scrollbox{border-color:#172925}.high-contrast .muted,.high-contrast .small,.high-contrast .eyebrow{opacity:1;color:inherit}.high-contrast button:not(.brand):not(:disabled){border-color:#142726;background:#fff;color:#102d34}.high-contrast button[aria-pressed=true]:not(.brand):not(:disabled),.high-contrast button.selected:not(.brand):not(:disabled){background:#ffe392;color:#172925}.high-contrast button:focus-visible,.high-contrast input:focus-visible{outline:4px solid #8b2d02;outline-offset:3px}.large-controls button:not(.brand){min-height:56px;padding-block:.52rem}.large-controls main,.large-controls dialog{font-size:1.13rem}.large-controls .tools button{min-height:46px}.large-controls .mapbtn .desc,.large-controls .small{font-size:1rem}
 @media(max-width:470px){.mission-picker{grid-template-columns:1fr}.mission-card{grid-template-columns:44px 1fr;gap:.2rem .55rem;text-align:left;justify-items:start;align-items:center;min-height:75px;padding:.6rem}.mission-icon{grid-row:span 2;justify-self:center}.mission-card span:last-child{grid-column:2}}
 @media(max-width:850px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.mapbtn svg{width:66px;height:66px}.mapbtn{grid-template-columns:66px 1fr}.hero-copy{padding:1.2rem}.guide{grid-template-columns:45px 1fr}.guide svg{width:43px;height:48px}.guide .actions{grid-column:2}}@media(max-width:540px){main{padding:.55rem .65rem 1.4rem}.top{padding:.35rem .5rem}.tools{gap:.25rem}.tools button{font-size:.88rem}.map{grid-template-columns:1fr}.mapbtn{min-height:82px}.hero{grid-template-columns:1fr}.hero-art{order:-1;min-height:110px;max-height:125px}.hero-art svg{height:125px}.panel{padding:.8rem}.layout-grid{grid-template-columns:1fr}.success-hero{grid-template-columns:72px 1fr}.success-hero svg{width:72px;height:72px}.board{gap:.3rem;padding:.4rem}.slot{padding:.2rem}.brand{font-size:.95rem}.tabs button{min-width:62px}.goal .tile{min-width:44px}}
+.part-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:1rem 0}
+.part-card{display:grid;justify-items:center;gap:.15rem;padding:.4rem .25rem;text-align:center;overflow-wrap:anywhere}
+.part-card svg{width:58px;height:58px}.part-card span{font-size:.83rem}.part-found{background:#e6f7e9;border-color:#255747}.part-missing{background:#f7f8f4;border-style:dashed}
+.part-detail{display:flex;align-items:center;gap:.5rem}.part-detail svg{width:85px;flex:0 0 85px}
+.beacon-finale{display:flex;justify-content:center;align-items:center;min-height:125px;isolation:isolate;overflow:hidden;border-radius:20px;background:#0b303e}
+.beacon-finale svg:first-child{width:120px}.beacon-finale svg:last-child{width:82px;align-self:end}
+.beacon-new svg:first-child{animation:light-on .65s ease-out both}
+@keyframes light-on{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.no-motion .beacon-new svg{animation:none}
+@media(prefers-reduced-motion:reduce){.beacon-new svg{animation:none}}
+@media(max-width:420px){.part-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.top,.foot{display:none}main{max-width:none}}
 </style>
 </head>

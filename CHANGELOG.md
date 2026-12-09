@@ -1,5 +1,10 @@
 # Þróun Stafrænu eyjunnar
 
+## Viðgerð vitans
+
+- Sex sérteiknaðir varahlutir, myndræn birgðaskrá og gagnvirkur lokakafli. Þrjú verkefni á einu stigi gefa hlut; ný og eldri framvinda nýtist og ekkert stig er læst.
+- Valfrjáls lokahreyfing, einnig óvirk ef tækið er stillt á minni hreyfingu.
+
 ## Í vinnslu
 
 - Skráaverkstæði: þrjár aukaæfingar í endurnefningu, færslu milli mappa og varðveislu tveggja skráa með sama nafni.

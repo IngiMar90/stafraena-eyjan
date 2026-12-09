@@ -12,7 +12,15 @@
   const bolt=(x,y)=>circ(x,y,3,N)+circ(x-1,y-1,1,L);
   const wheel=(x,y)=>circ(x,y,13,N)+circ(x,y,9,B)+circ(x,y,5,N)+line('M'+(x-3)+' '+y+'h6m-3-3v6',C,2);
   const rover=(body,top,screen)=>shadow()+wheel(36,95)+wheel(93,95)+box(24,65,81,31,N,10)+box(29,69,71,18,body,6)+poly('M37 68l8-25h34l15 25z',N)+poly('M43 66l6-19h28l11 19z',top)+box(50,49,25,12,screen,4)+box(54,52,11,3,L,1)+box(33,72,9,7,L,2)+box(88,73,7,7,Y,2)+box(53,76,23,6,N,2)+line('M76 43V28l9-7',N,5)+circ(85,21,5,top)+spark(103,35,top);
+  const token=(f,g)=>shadow()+box(18,19,92,84,N,18)+box(24,25,80,72,f,15)+box(30,31,68,59,A,12)+g+bolt(26,93)+bolt(102,93);
   const d={
+    partCell:token(Y,box(46,40,37,42,L,5)+box(57,35,16,7,L,2)+poly('M67 45 54 62h10l-3 15 13-19H64z',N)),
+    partKey:token(G,circ(52,54,13,Y)+circ(52,53,5,A)+poly('M60 57 84 75l-5 6-6-5-6 4-5-4 4-5-12-9z',Y)),
+    partLens:token(V,circ(64,60,23,N)+circ(64,60,19,C)+circ(64,60,13,'#087486')+line('M51 65q3-16 14-16',L,4)),
+    partSignal:token(C,line('M65 48v28m-11 0h22',L,4)+circ(65,45,4,Y)+line('M53 42q-6 7 0 13m24-13q6 7 0 13m-29-18q-10 14 0 24m34-24q10 14 0 24',C,3)),
+    partShield:token(P,poly('M64 39l18 8v16q-3 11-18 20-15-9-18-20V47z',L)+line('M54 59l7 7 12-13',N,4)),
+    partSwitch:token('#ff9f73',box(42,48,44,28,'#111f30',12)+box(45,51,38,22,G,10)+circ(72,62,8,L)+spark(52,40,Y)),
+
     kilja:shadow()+box(49,85,31,17,N,6)+box(43,98,13,9,C,3)+box(73,98,13,9,C,3)+line('M29 65 16 70v15m83-20 14 5v15',N,8)+circ(16,88,7,V)+circ(113,88,7,V)+box(23,37,82,54,N,15)+box(28,41,72,45,'#509add',12)+box(36,45,57,32,N,10)+box(43,55,10,9,C,3)+box(76,55,10,9,C,3)+line('M57 67q7 7 14 0',G,3)+box(50,79,28,4,L,2)+line('M65 37V24l-10-7',N,6)+circ(55,17,7,Y)+circ(53,15,2,L)+spark(99,27,C),
     rover:rover('#3b99d9',C,'#146174'),
     roverAlt:rover('#f18b6d',Y,'#85424e'),
@@ -27,7 +35,7 @@
     beacon:shadow()+card('#4e777d','#38585c')+poly('M49 60h31l9 32-24 12-25-12z',N)+poly('M54 63h21l8 26-18 9-19-9z','#8eb9ce')+box(47,43,35,22,N,6)+box(52,46,25,14,Y,4)+circ(65,36,17,N)+circ(65,36,13,G)+circ(61,31,4,L)+line('M39 36H28m63 0h10M47 18l-7-7m43 7 7-7M65 12V5',Y,4)+spark(106,61,C),
     island:shadow()+poly('M7 75l17-25 28-7 11-17 24 5 9 15 23 9 4 16-13 24-34 18-33-4-30-15z',N)+poly('M13 73l16-19 27-8 11-16 16 5 10 15 23 8 2 11-15 17-28 11-27-2-29-10z','#508d78')+poly('M28 69l19-10 17 2 13-11 16 5 12 12-13 12-21 8-20-5-18 1z','#85bd7f')+poly('M17 86l25 10 33 5 26-9-27 16-29-4-26-11z','#376680')+line('M30 78l16-6 12 4 18-8 19 1',Y,4)+circ(30,78,4,N)+circ(57,76,4,N)+circ(77,68,4,N)+circ(95,69,4,N)+poly('M57 46l10-19 11 21z',N)+poly('M62 43l6-12 5 12z',L)+spark(100,36,C)+line('M16 108l12 4m75-5 13-7',C,3)
   };
-  const names=Object.freeze({kilja:'Kilja',rover:'Könnunarvagn',roverAlt:'Viðgerðarvagn',dock:'Bryggjan',studio:'Myndasmiðjan',library:'Skjalasafnið',media:'Miðlunarturninn',comms:'Samskiptastöðin',workshop:'Verkstæðið',vault:'Öryggishólfið',badge:'Merki',beacon:'Viti',island:'Stafræna eyjan'});
+  const names=Object.freeze({partCell:'Rafhlaða',partKey:'Aðgangslykill',partLens:'Ljósalinsa',partSignal:'Sendiloftnet',partShield:'Öryggiseining',partSwitch:'Startrofi',kilja:'Kilja',rover:'Könnunarvagn',roverAlt:'Viðgerðarvagn',dock:'Bryggjan',studio:'Myndasmiðjan',library:'Skjalasafnið',media:'Miðlunarturninn',comms:'Samskiptastöðin',workshop:'Verkstæðið',vault:'Öryggishólfið',badge:'Merki',beacon:'Viti',island:'Stafræna eyjan'});
   function svg(key) {
     const inner=Object.hasOwn(d,key) ? d[key] : d.kilja;
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" aria-hidden="true" focusable="false">'+inner+'</svg>';

@@ -15,6 +15,17 @@ main{max-width:1180px;margin:auto;padding:1rem 1.2rem 2rem}.hero{border:2px soli
 .high-contrast .panel,.high-contrast .tile,.high-contrast .demo-goal,.high-contrast .goal,.high-contrast .mapbtn,.high-contrast .mock-file,.high-contrast .slot,.high-contrast .scrollbox{border-color:#172925}.high-contrast .muted,.high-contrast .small,.high-contrast .eyebrow{opacity:1;color:inherit}.high-contrast button:not(.brand):not(:disabled){border-color:#142726;background:#fff;color:#102d34}.high-contrast button[aria-pressed=true]:not(.brand):not(:disabled),.high-contrast button.selected:not(.brand):not(:disabled){background:#ffe392;color:#172925}.high-contrast button:focus-visible,.high-contrast input:focus-visible{outline:4px solid #8b2d02;outline-offset:3px}.large-controls button:not(.brand){min-height:56px;padding-block:.52rem}.large-controls main,.large-controls dialog{font-size:1.13rem}.large-controls .tools button{min-height:46px}.large-controls .mapbtn .desc,.large-controls .small{font-size:1rem}
 @media(max-width:470px){.mission-picker{grid-template-columns:1fr}.mission-card{grid-template-columns:44px 1fr;gap:.2rem .55rem;text-align:left;justify-items:start;align-items:center;min-height:75px;padding:.6rem}.mission-icon{grid-row:span 2;justify-self:center}.mission-card span:last-child{grid-column:2}}
 @media(max-width:850px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.mapbtn svg{width:66px;height:66px}.mapbtn{grid-template-columns:66px 1fr}.hero-copy{padding:1.2rem}.guide{grid-template-columns:45px 1fr}.guide svg{width:43px;height:48px}.guide .actions{grid-column:2}}@media(max-width:540px){main{padding:.55rem .65rem 1.4rem}.top{padding:.35rem .5rem}.tools{gap:.25rem}.tools button{font-size:.88rem}.map{grid-template-columns:1fr}.mapbtn{min-height:82px}.hero{grid-template-columns:1fr}.hero-art{order:-1;min-height:110px;max-height:125px}.hero-art svg{height:125px}.panel{padding:.8rem}.layout-grid{grid-template-columns:1fr}.success-hero{grid-template-columns:72px 1fr}.success-hero svg{width:72px;height:72px}.board{gap:.3rem;padding:.4rem}.slot{padding:.2rem}.brand{font-size:.95rem}.tabs button{min-width:62px}.goal .tile{min-width:44px}}
+.part-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:1rem 0}
+.part-card{display:grid;justify-items:center;gap:.15rem;padding:.4rem .25rem;text-align:center;overflow-wrap:anywhere}
+.part-card svg{width:58px;height:58px}.part-card span{font-size:.83rem}.part-found{background:#e6f7e9;border-color:#255747}.part-missing{background:#f7f8f4;border-style:dashed}
+.part-detail{display:flex;align-items:center;gap:.5rem}.part-detail svg{width:85px;flex:0 0 85px}
+.beacon-finale{display:flex;justify-content:center;align-items:center;min-height:125px;isolation:isolate;overflow:hidden;border-radius:20px;background:#0b303e}
+.beacon-finale svg:first-child{width:120px}.beacon-finale svg:last-child{width:82px;align-self:end}
+.beacon-new svg:first-child{animation:light-on .65s ease-out both}
+@keyframes light-on{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.no-motion .beacon-new svg{animation:none}
+@media(prefers-reduced-motion:reduce){.beacon-new svg{animation:none}}
+@media(max-width:420px){.part-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.top,.foot{display:none}main{max-width:none}}
 </style>
 </head>
@@ -37,7 +48,15 @@ main{max-width:1180px;margin:auto;padding:1rem 1.2rem 2rem}.hero{border:2px soli
   const bolt=(x,y)=>circ(x,y,3,N)+circ(x-1,y-1,1,L);
   const wheel=(x,y)=>circ(x,y,13,N)+circ(x,y,9,B)+circ(x,y,5,N)+line('M'+(x-3)+' '+y+'h6m-3-3v6',C,2);
   const rover=(body,top,screen)=>shadow()+wheel(36,95)+wheel(93,95)+box(24,65,81,31,N,10)+box(29,69,71,18,body,6)+poly('M37 68l8-25h34l15 25z',N)+poly('M43 66l6-19h28l11 19z',top)+box(50,49,25,12,screen,4)+box(54,52,11,3,L,1)+box(33,72,9,7,L,2)+box(88,73,7,7,Y,2)+box(53,76,23,6,N,2)+line('M76 43V28l9-7',N,5)+circ(85,21,5,top)+spark(103,35,top);
+  const token=(f,g)=>shadow()+box(18,19,92,84,N,18)+box(24,25,80,72,f,15)+box(30,31,68,59,A,12)+g+bolt(26,93)+bolt(102,93);
   const d={
+    partCell:token(Y,box(46,40,37,42,L,5)+box(57,35,16,7,L,2)+poly('M67 45 54 62h10l-3 15 13-19H64z',N)),
+    partKey:token(G,circ(52,54,13,Y)+circ(52,53,5,A)+poly('M60 57 84 75l-5 6-6-5-6 4-5-4 4-5-12-9z',Y)),
+    partLens:token(V,circ(64,60,23,N)+circ(64,60,19,C)+circ(64,60,13,'#087486')+line('M51 65q3-16 14-16',L,4)),
+    partSignal:token(C,line('M65 48v28m-11 0h22',L,4)+circ(65,45,4,Y)+line('M53 42q-6 7 0 13m24-13q6 7 0 13m-29-18q-10 14 0 24m34-24q10 14 0 24',C,3)),
+    partShield:token(P,poly('M64 39l18 8v16q-3 11-18 20-15-9-18-20V47z',L)+line('M54 59l7 7 12-13',N,4)),
+    partSwitch:token('#ff9f73',box(42,48,44,28,'#111f30',12)+box(45,51,38,22,G,10)+circ(72,62,8,L)+spark(52,40,Y)),
+
     kilja:shadow()+box(49,85,31,17,N,6)+box(43,98,13,9,C,3)+box(73,98,13,9,C,3)+line('M29 65 16 70v15m83-20 14 5v15',N,8)+circ(16,88,7,V)+circ(113,88,7,V)+box(23,37,82,54,N,15)+box(28,41,72,45,'#509add',12)+box(36,45,57,32,N,10)+box(43,55,10,9,C,3)+box(76,55,10,9,C,3)+line('M57 67q7 7 14 0',G,3)+box(50,79,28,4,L,2)+line('M65 37V24l-10-7',N,6)+circ(55,17,7,Y)+circ(53,15,2,L)+spark(99,27,C),
     rover:rover('#3b99d9',C,'#146174'),
     roverAlt:rover('#f18b6d',Y,'#85424e'),
@@ -52,7 +71,7 @@ main{max-width:1180px;margin:auto;padding:1rem 1.2rem 2rem}.hero{border:2px soli
     beacon:shadow()+card('#4e777d','#38585c')+poly('M49 60h31l9 32-24 12-25-12z',N)+poly('M54 63h21l8 26-18 9-19-9z','#8eb9ce')+box(47,43,35,22,N,6)+box(52,46,25,14,Y,4)+circ(65,36,17,N)+circ(65,36,13,G)+circ(61,31,4,L)+line('M39 36H28m63 0h10M47 18l-7-7m43 7 7-7M65 12V5',Y,4)+spark(106,61,C),
     island:shadow()+poly('M7 75l17-25 28-7 11-17 24 5 9 15 23 9 4 16-13 24-34 18-33-4-30-15z',N)+poly('M13 73l16-19 27-8 11-16 16 5 10 15 23 8 2 11-15 17-28 11-27-2-29-10z','#508d78')+poly('M28 69l19-10 17 2 13-11 16 5 12 12-13 12-21 8-20-5-18 1z','#85bd7f')+poly('M17 86l25 10 33 5 26-9-27 16-29-4-26-11z','#376680')+line('M30 78l16-6 12 4 18-8 19 1',Y,4)+circ(30,78,4,N)+circ(57,76,4,N)+circ(77,68,4,N)+circ(95,69,4,N)+poly('M57 46l10-19 11 21z',N)+poly('M62 43l6-12 5 12z',L)+spark(100,36,C)+line('M16 108l12 4m75-5 13-7',C,3)
   };
-  const names=Object.freeze({kilja:'Kilja',rover:'Könnunarvagn',roverAlt:'Viðgerðarvagn',dock:'Bryggjan',studio:'Myndasmiðjan',library:'Skjalasafnið',media:'Miðlunarturninn',comms:'Samskiptastöðin',workshop:'Verkstæðið',vault:'Öryggishólfið',badge:'Merki',beacon:'Viti',island:'Stafræna eyjan'});
+  const names=Object.freeze({partCell:'Rafhlaða',partKey:'Aðgangslykill',partLens:'Ljósalinsa',partSignal:'Sendiloftnet',partShield:'Öryggiseining',partSwitch:'Startrofi',kilja:'Kilja',rover:'Könnunarvagn',roverAlt:'Viðgerðarvagn',dock:'Bryggjan',studio:'Myndasmiðjan',library:'Skjalasafnið',media:'Miðlunarturninn',comms:'Samskiptastöðin',workshop:'Verkstæðið',vault:'Öryggishólfið',badge:'Merki',beacon:'Viti',island:'Stafræna eyjan'});
   function svg(key) {
     const inner=Object.hasOwn(d,key) ? d[key] : d.kilja;
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" aria-hidden="true" focusable="false">'+inner+'</svg>';
@@ -76,7 +95,7 @@ const iconNames={'⚓':'akkeri','🧭':'áttaviti','🔧':'skiptilykill','🧰':
 const symbols=Object.keys(iconNames).slice(0,23);
 const letters='ABCDEFGHKMNP';
 const root=document.querySelector('#root'),dialog=document.querySelector('#dialog'),announcer=document.querySelector('#announcer');
-const key='stafraena-eyjan-1', fresh=()=>({marks:{},current:null,view:'map',settings:{silent:true,narrative:true,coach:true,contrast:false,big:false,auto:false,rover:'rover'},used:{},drafts:{},last:0});
+const key='stafraena-eyjan-1', fresh=()=>({marks:{},lit:false,current:null,view:'map',settings:{silent:true,narrative:true,motion:true,coach:true,contrast:false,big:false,auto:false,rover:'rover'},used:{},drafts:{},last:0});
 let save=fresh(),storageOk=true,mediaTimer=0,advanceTimer=0,speaking=false;
 try{localStorage.setItem(key+'-test','1');localStorage.removeItem(key+'-test');const o=JSON.parse(localStorage.getItem(key)||'null');if(o&&typeof o==='object') save={...fresh(),...o,settings:{...fresh().settings,...o.settings}}}catch{storageOk=false}
 if(!save.marks||Array.isArray(save.marks))save.marks={};
@@ -121,11 +140,11 @@ function rerender(id){paint(false);if(id)get(id)?.focus({preventScroll:true})}
 function mapView(){
  root.innerHTML='<section class="hero"><div class="hero-copy"><p class="eyebrow">Leiðangur · 6 stöðvar</p><h1>Stafræna eyjan</h1><p class="narrative">Stormurinn slökkti á vitanum. Farðu með Kilju milli stöðva, finndu varahlutina og komdu ljósinu aftur af stað.</p>'+
  (save.current?btn('resume','⏵ Halda áfram'):btn('start','⏵ Byrja á höfninni'))+
- '<p class="full-progress first" style="margin-top:.65rem">🏅 '+badgeCount()+' / 6 stöðvar · ✓ '+Object.keys(save.marks).length+' / 54 verkefni</p></div><div class="hero-art">'+sprite('island')+'<div class="hero-rover" aria-hidden="true">'+sprite(save.settings.rover,'🤖')+'</div></div></section>'+
+ btn('repair','🔧 '+(beaconLit()?'Vitinn lýsir!':'Viðgerð vitans'))+'<p class="full-progress first" style="margin-top:.65rem">🏅 '+badgeCount()+' / 6 stöðvar · ✓ '+Object.keys(save.marks).length+' / 54 verkefni</p></div><div class="hero-art">'+sprite('island')+'<div class="hero-rover" aria-hidden="true">'+sprite(save.settings.rover,'🤖')+'</div></div></section>'+
  '<div class="map-head"><h2>Kort eyjunnar</h2><span class="muted">Veldu stöð og stig</span></div><nav class="map" aria-label="Stöðvar eyjunnar">'+chapters.map((c,i)=>'<button type="button" class="mapbtn '+(chapterDone(i)?'done ':'')+(i===5?'final':'')+'" data-chapter="'+i+'">'+sprite(c.key,c.icon)+'<span><span class="number">'+(chapterDone(i)?'✓ Lokið · ':'Stöð ')+(i+1)+'</span><strong>'+c.name+'</strong><span class="desc">'+c.skill+'</span></span></button>').join('')+'</nav>'+
  '<div class="foot">'+btn('teacher','📋 Kennarahorn')+btn('passport','🏅 Leiðangursbók')+btn('workshopOpen','📁 Skráaverkstæði')+(storageOk?'':'<strong>Framvinda vistast ekki þegar þú lokar glugganum.</strong>')+'</div>';
  bound('resume',()=>go(save.current.finished?'success':'play'));bound('start',()=>{const c=chapters.findIndex((_,i)=>!chapterDone(i));startMission(Math.max(c,0),0)});
- bound('teacher',teacher);bound('passport',passport);bound('workshopOpen',()=>workshop());on('[data-chapter]',b=>showLevels(+b.dataset.chapter));
+ bound('repair',beaconPanel);bound('teacher',teacher);bound('passport',passport);bound('workshopOpen',()=>workshop());on('[data-chapter]',b=>showLevels(+b.dataset.chapter));
 }
 function showLevels(i){save.last=i;go('levels')}
 function levelsView(){
@@ -155,17 +174,17 @@ function playView(){
 }
 function successView(){
  const r=save.current;if(!r){go('map');return}
- const c=chapters[r.c],done=count(r.c,r.l)===3,full=badgeCount()===6;
- root.innerHTML='<section class="panel success success-hero">'+sprite(full?'beacon':'badge','🏅')+'<div><p class="eyebrow">'+c.name+' · '+count(r.c,r.l)+'/3</p><h2>'+(full?'Vitinn lýsir!':done?'Stigi lokið!':'Verkefni lokið!')+'</h2><p>'+(full?'Þú hefur lokið að minnsta kosti einu stigi á öllum stöðvunum.':done?'Þú kláraðir þrjú verkefni á þessu stigi.':'Kilja er komin einu skrefi nær því að kveikja á vitanum.')+'</p></div></section>'+
- '<section class="panel"><div class="actions">'+(!done?btn('nextMission','⏵ Næsta verkefni'):r.c<5?btn('nextChapter','⏵ Næsta stöð'):'')+btn('otherMission','▤ Velja verkefni')+btn('picker','Velja stig')+btn('mapback','🗺 Kort')+'</div><details><summary>Prófaðu í alvöru forriti</summary><p>'+c.transfer+'</p></details></section>';
- bound('nextMission',()=>startMission(r.c,r.l));bound('nextChapter',()=>showLevels(r.c+1));bound('otherMission',()=>{save.last=r.c;save.level=r.l;go('missions')});bound('picker',()=>showLevels(r.c));bound('mapback',()=>go('map'));
+ const c=chapters[r.c],done=count(r.c,r.l)===3,full=badgeCount()===parts.length;
+ root.innerHTML='<section class="panel success success-hero">'+sprite(beaconLit()?'beacon':done?parts[r.c][0]:'badge','🏅')+'<div><p class="eyebrow">'+c.name+' · '+count(r.c,r.l)+'/3</p><h2>'+(beaconLit()?'Vitinn lýsir!':full?'Tilbúið að kveikja!':done?'Stigi lokið!':'Verkefni lokið!')+'</h2><p>'+(beaconLit()?'Viðgerð lokið. Þú getur leikið áfram.':full?'Allir varahlutir fundnir. Farðu í viðgerð til að kveikja.':done?'Varahlutur í viðgerðinni: '+parts[r.c][1]+'.':'Einu skrefi nær næsta varahlut.')+'</p></div></section>'+
+ '<section class="panel"><div class="actions">'+(done?btn('repair','🔧 Viðgerð vitans'):'')+(!done?btn('nextMission','⏵ Næsta verkefni'):r.c<5?btn('nextChapter','⏵ Næsta stöð'):'')+btn('otherMission','▤ Velja verkefni')+btn('picker','Velja stig')+btn('mapback','🗺 Kort')+'</div><details><summary>Prófaðu í alvöru forriti</summary><p>'+c.transfer+'</p></details></section>';
+ bound('repair',beaconPanel);bound('nextMission',()=>startMission(r.c,r.l));bound('nextChapter',()=>showLevels(r.c+1));bound('otherMission',()=>{save.last=r.c;save.level=r.l;go('missions')});bound('picker',()=>showLevels(r.c));bound('mapback',()=>go('map'));
 }
-function paint(focus=false){document.body.classList.toggle('hide-narrative',!save.settings.narrative);document.body.classList.toggle('high-contrast',!!save.settings.contrast);document.body.classList.toggle('large-controls',!!save.settings.big);if(save.view==='play')playView();else if(save.view==='levels')levelsView();else if(save.view==='missions')missionsView();else if(save.view==='success')successView();else mapView();persist();if(focus){window.scrollTo(0,0);const t=root.querySelector('h1,h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
+function paint(focus=false){document.body.classList.toggle('hide-narrative',!save.settings.narrative);document.body.classList.toggle('no-motion',!save.settings.motion);document.body.classList.toggle('high-contrast',!!save.settings.contrast);document.body.classList.toggle('large-controls',!!save.settings.big);if(save.view==='play')playView();else if(save.view==='levels')levelsView();else if(save.view==='missions')missionsView();else if(save.view==='success')successView();else mapView();persist();if(focus){window.scrollTo(0,0);const t=root.querySelector('h1,h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
 function modal(html){dialog.innerHTML=html;const heading=dialog.querySelector('h2');if(heading){if(!heading.id)heading.id='dialogHeading';dialog.setAttribute('aria-labelledby',heading.id)}if(!dialog.open)dialog.showModal();bound('dialogClose',()=>dialog.close())}
 function passport(){modal('<h2>Leiðangursbók</h2><p>Lokið á hverju stigi. Vistað aðeins hér í vafranum, ef hann leyfir.</p>'+chapters.map((c,i)=>'<details><summary>'+(chapterDone(i)?'🏅 ':'')+c.name+'</summary><ul>'+levels.map((l,j)=>'<li>'+l[1]+': '+count(i,j)+'/3; vísbending valin í '+[0,1,2].filter(m=>save.used[mkey(i,j,m)]).length+' verkefnum</li>').join('')+'</ul></details>').join('')+btn('dialogClose','Loka'))}
 function settings(){
- modal('<h2>Stillingar</h2><label><input id="sounds" type="checkbox" '+(!save.settings.silent?'checked':'')+'> Hljóðmerki við lok verkefnis</label><label><input id="stories" type="checkbox" '+(save.settings.narrative?'checked':'')+'> Sýna sögu</label><label><input id="hints" type="checkbox" '+(save.settings.coach?'checked':'')+'> Sýna hnapp fyrir vísbendingar</label><label><input id="contrast" type="checkbox" '+(save.settings.contrast?'checked':'')+'> Meiri birtuskil</label><label><input id="big" type="checkbox" '+(save.settings.big?'checked':'')+'> Stærri hnappar og texti</label><label><input id="auto" type="checkbox" '+(save.settings.auto?'checked':'')+'> Fara sjálfkrafa í næsta verkefni á sama stigi</label><p class="muted">Upplestur krefst íslenskrar raddar í tækinu.</p><h3>Veldu farartæki</h3><div class="actions rover-options">'+['rover','roverAlt'].map((n,i)=>btn('rover'+i,sprite(n)+'<span>Farartæki '+(i+1)+'</span>',false,'aria-pressed="'+(save.settings.rover===n)+'"')).join('')+'</div><p></p><div class="actions">'+btn('dialogClose','Til baka')+btn('resetProgress','Hreinsa framvindu')+'</div>');
- for(const [id,k,not] of [['sounds','silent',true],['stories','narrative',false],['hints','coach',false],['contrast','contrast',false],['big','big',false],['auto','auto',false]])get(id).onchange=e=>{save.settings[k]=not?!e.target.checked:e.target.checked;paint(false)};
+ modal('<h2>Stillingar</h2><label><input id="sounds" type="checkbox" '+(!save.settings.silent?'checked':'')+'> Hljóðmerki við lok verkefnis</label><label><input id="stories" type="checkbox" '+(save.settings.narrative?'checked':'')+'> Sýna sögu</label><label><input id="motion" type="checkbox" '+(save.settings.motion?'checked':'')+'> Hreyfing þegar kviknar á vitanum</label><label><input id="hints" type="checkbox" '+(save.settings.coach?'checked':'')+'> Sýna hnapp fyrir vísbendingar</label><label><input id="contrast" type="checkbox" '+(save.settings.contrast?'checked':'')+'> Meiri birtuskil</label><label><input id="big" type="checkbox" '+(save.settings.big?'checked':'')+'> Stærri hnappar og texti</label><label><input id="auto" type="checkbox" '+(save.settings.auto?'checked':'')+'> Fara sjálfkrafa í næsta verkefni á sama stigi</label><p class="muted">Upplestur krefst íslenskrar raddar í tækinu.</p><h3>Veldu farartæki</h3><div class="actions rover-options">'+['rover','roverAlt'].map((n,i)=>btn('rover'+i,sprite(n)+'<span>Farartæki '+(i+1)+'</span>',false,'aria-pressed="'+(save.settings.rover===n)+'"')).join('')+'</div><p></p><div class="actions">'+btn('dialogClose','Til baka')+btn('resetProgress','Hreinsa framvindu')+'</div>');
+ for(const [id,k,not] of [['sounds','silent',true],['stories','narrative',false],['motion','motion',false],['hints','coach',false],['contrast','contrast',false],['big','big',false],['auto','auto',false]])get(id).onchange=e=>{save.settings[k]=not?!e.target.checked:e.target.checked;paint(false)};
  for(const [i,n] of ['rover','roverAlt'].entries())bound('rover'+i,()=>{save.settings.rover=n;persist();paint(false);settings();get('rover'+i)?.focus()});
  bound('resetProgress',()=>{modal('<h2>Hreinsa framvindu?</h2><p>Öll merki á þessu tæki verða fjarlægð. Þetta hefur ekki áhrif á aðra vafra eða tæki.</p><div class="actions">'+btn('confirmedReset','Já, hreinsa')+btn('dialogClose','Nei')+'</div>');bound('confirmedReset',()=>{save={...fresh(),settings:save.settings};dialog.close();go('map')})});
 }
@@ -175,6 +194,44 @@ bound('pause',()=>{haltMedia();stopAudio();if(save.view==='play')rerender();moda
 bound('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error()}catch{modal('<h2>Heilskjár er ekki tiltækur</h2><p>Notaðu heilskjáhnappinn á Chromebook eða í vafranum.</p>'+btn('dialogClose','Loka'))}});
 document.addEventListener('fullscreenchange',()=>{const b=get('full');b.textContent=document.fullscreenElement?'⛶ Hætta í heilskjá':'⛶ Heilskjár';b.setAttribute('aria-label',document.fullscreenElement?'Hætta í heilskjá':'Heilskjár')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){const wasPlaying=!!mediaTimer;haltMedia();stopAudio();if(wasPlaying&&save.view==='play'&&save.current&&scenario(save.current)==='media')rerender();persist()}});
+
+'use strict';
+const parts=[
+ ['partCell','Rafhlaða','Hafnarteymið fann nýja rafhlöðu. Nú er hægt að koma straumi á vitann.'],
+ ['partKey','Aðgangslykill','Skjalageymslan fann lykilinn. Nú kemst Kilja inn í stjórnstöðina.'],
+ ['partLens','Ljósalinsa','Myndasmiðjan slípaði linsuna. Hún beinir ljósinu út á sjó.'],
+ ['partSignal','Sendiloftnet','Miðlaturninn stillti loftnetið. Merki vitans nær nú lengra.'],
+ ['partShield','Öryggiseining','Sendistöðin staðfesti að búnaðurinn væri öruggur.'],
+ ['partSwitch','Startrofi','Viðgerðarskýrslan er komin. Rofinn er tilbúinn.']
+];
+const beaconLit=()=>badgeCount()===parts.length&&save.lit===true;
+function beaconPanel(){
+ const ready=badgeCount()===parts.length,lit=beaconLit();
+ const cards=parts.map(([art,name],i)=>{
+  const found=chapterDone(i);
+  return '<button type="button" class="part-card '+(found?'part-found':'part-missing')+'" id="part'+i+'">'+sprite(found?art:chapters[i].key)+'<strong>'+name+'</strong><span>'+(found?'✓ Fundið':'○ Vantar')+'</span><span class="visually-hidden">'+(found?'Skoða hlut':'Velja stöðina '+chapters[i].name)+'</span></button>'
+ }).join('');
+ modal('<h2>🔧 Viðgerð vitans</h2><p><strong>'+badgeCount()+' / '+parts.length+' varahlutir</strong></p><p class="narrative">Til að finna varahlut klárarðu þrjú verkefni á einhverju stigi stöðvarinnar. Þú mátt velja ólík stig á ólíkum stöðvum.</p><div class="part-grid">'+cards+'</div><div class="actions">'+(ready?btn('beaconSwitch',lit?'🏮 Sjá vitann':'💡 Kveikja á vitanum'):'')+btn('dialogClose','Loka')+'</div>');
+ parts.forEach(([art,name,description],i)=>bound('part'+i,()=>{
+  if(!chapterDone(i)){dialog.close();showLevels(i);return}
+  modal('<h2>'+name+'</h2><div class="part-detail">'+sprite(art)+'<p>'+description+'</p></div>'+btn('beaconBack','Til baka í viðgerð'));
+  get('beaconBack').focus();
+  bound('beaconBack',()=>{beaconPanel();get('part'+i).focus()});
+ }));
+ bound('beaconSwitch',()=>{
+  if(badgeCount()!==parts.length)return;
+  const first=!beaconLit();
+  save.lit=true;persist();beaconFinale(first);
+ });
+ get(ready?'beaconSwitch':'part0')?.focus();
+}
+function beaconFinale(first){
+ modal('<h2>Vitinn lýsir!</h2><div class="beacon-finale'+(first?' beacon-new':'')+'">'+sprite('beacon')+sprite('kilja','🤖')+'</div><p class="narrative">Ljósgeislinn nær út yfir höfnina. Bátarnir sjá aftur leiðina heim.</p><p><strong>✓ Viðgerð lokið</strong></p><p>Þú getur skoðað stöðvarnar aftur eða prófað erfiðara stig.</p>'+btn('finaleMap','🗺 Aftur á kortið'));
+ bound('finaleMap',()=>dialog.close());
+ dialog.addEventListener('close',()=>go('map'),{once:true});
+ get('finaleMap').focus();
+ if(first){ring();announce('Vitinn lýsir. Viðgerð lokið.')}
+}
 
 // Optional action previews. The sandbox never updates mission marks or drafts.
 const tutorialSteps=[
