@@ -1,0 +1,89 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'dist/index.html'),'utf8');
+const app=html.split('<script>')[2].split('</script>')[0];
+const local=new Map();
+const rootData={};
+const all={};
+const el=id=>all[id]??=new E(id);
+class E{
+ constructor(id){this.id=id;this.dataset={};this.attrs={};this.classList={add(){},remove(){},toggle(){}};this.listeners={};this.open=false;this.scrollTop=0}
+ set innerHTML(x){this.h=x;if(this.id==='root'){rootData.live={};for(const m of x.matchAll(/<(?:a|button|div|input|p|span)\b[^>]*\bid="([^"]+)"[^>]*>/g)){const tag=m[0],i=m[1];rootData.live[i]=new E(i);rootData.live[i].disabled=/(?:\s)disabled(?:[\s=>])/.test(tag);for(const p of tag.matchAll(/data-([\w-]+)="([^"]*)"/g))rootData.live[i].dataset[p[1].replace(/-([a-z])/g,(_,l)=>l.toUpperCase())]=p[2];}}}
+ get innerHTML(){return this.h||''}
+ addEventListener(t,f){(this.listeners[t]??=[]).push(f)}
+ click(){if(!this.disabled)for(const x of this.listeners.click||[])x({target:this})}
+ focus(){} scrollIntoView(){} setAttribute(k,v){this.attrs[k]=v}
+ querySelector(q){return q==='h1,h2'?el('head'):null}
+ querySelectorAll(q){const m=q.match(/^\[data-([\w-]+)\]$/);return m?Object.values(rootData.live||{}).filter(e=>m[1].replace(/-([a-z])/g,(_,c)=>c.toUpperCase()) in e.dataset):[]}
+ showModal(){this.open=true}close(){this.open=false}
+}
+const document={querySelector:q=>el(q.slice(1)),getElementById:id=>rootData.live?.[id]||el(id),addEventListener(){},body:el('body'),documentElement:el('html')};
+const sb={document,window:{scrollTo(){}},localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},clearInterval(){},clearTimeout(){},setTimeout(){return 1},assert,console};
+const test = function(){
+const click=id=>{const e=rootData.live[id];assert(e,'missing '+id);e.click()};
+let steps=0;
+const perform=g=>{
+ const r=save.current,s=r.state;
+ if(g==='dock'){
+  const d=dockData(r);
+  for(const [i,e] of d.rec.entries()){
+   assert.equal(d.cards[e.tab][e.idx],e,'unique target');
+   click('tab'+e.tab);
+   if(i===0){const w=(e.idx+1)%d.cards[e.tab].length;click('dockCard'+w);click('collect');assert(r.bad);click('dockBack')}
+   click('dockCard'+e.idx);click('collect');
+  }
+  if(s.returning)click('dockReturn');
+ }else if(g==='files'){
+  const d=fileData(r);
+  click('folder'+((d.folder+1)%d.count));
+  if(r.l)click('sub'+d.sub);
+  const f=d.cells[(d.folder+1)%d.count][d.sub][0];
+  click('pick'+f.uid);click('download');assert(r.bad);click('previewBack');click('parentList');if(r.l)click('parentFolder');
+  click('folder'+d.folder);if(r.l)click('sub'+d.sub);
+  click('pick'+d.wanted.uid);click('download');click('downloads');
+  const wrong=d.tray.find(x=>x.when!=='Nýtt');click('tray'+wrong.uid);click('attach');assert(r.bad);click('trayBack');
+  if(r.l)click('filter');
+  click('tray'+d.wanted.uid);click('attach');if(r.l===2){click('box'+((d.box+1)%3));assert(r.bad);click('box'+d.box)}
+ }else if(g==='art'){
+  const d=artData(r);click('artCheck');assert(r.bad);
+  if(d.repair){click('glitch');click('artCheck');assert(r.bad);click('undo');if(r.l===2)click('undo')}
+  else for(let i=0;i<d.n;i++){click('art'+d.target[i]);click('slot'+i);click('sz'+d.targetSizes[i])}
+  click('artCheck');
+ }else if(g==='media'){
+  const d=mediaData(r);
+  assert.equal(new Set(d.targets.map(x=>x.idx)).size,d.targets.length);
+  for(const p of d.targets){
+   assert.equal(d.frames[p.idx],p);
+   assert(d.frames.every((f,j)=>j===p.idx||f.g!==p.g||f.b!==p.b));
+   get('seek').oninput({target:{value:p.idx-1}});click('capture');assert(r.bad);get('seek').oninput({target:{value:p.idx}});click('capture');
+  }
+ }else if(g==='safe'){
+  const d=safeData(r);
+  if(d.kind==='source'){click('source'+((d.correct+1)%3));assert(!s.verified);click('source'+d.correct);assert(s.verified)}
+  click('answer'+d.answer);click('safeNext');
+ }else if(g==='copy'){
+  const d=copyData(r);click('copyCheck');assert(r.bad);
+  for(const [i,x] of d.targets.entries()){click('copySlot'+i);click('copyItem'+x);click('copyTake');click('paste')}
+  click('copyCheck');
+ }
+ steps++;
+};
+for(let c=0;c<6;c++)for(let l=0;l<3;l++)for(let m=0;m<3;m++){
+ startMission(c,l,m);
+ assert.equal(save.view,'play');
+ const r=save.current;let n=0;while(!r.finished&&n++<8)perform(scenario(r));
+ assert.equal(save.view,'success','not finished '+[c,l,m]);
+ assert(save.marks[mkey(c,l,m)]);
+}
+assert.equal(Object.keys(save.marks).length,54);
+assert.equal(badgeCount(),6);
+save=fresh();startMission(0,1,0);
+save.current.state.tab=2;showLevels(1);rootData.live['fake']=null;
+const old=save.current;save.drafts['0-1']=old;
+startMission(1,0,0);startMission(0,1,0);
+assert.equal(save.current.state.tab,2);
+assert.equal(JSON.parse(localStorage.getItem(key)).current.state.tab,2);
+console.log('PASS: 54 missions / '+steps+' scenes, correct and wrong paths, badges and saved drafts');
+};
+vm.runInNewContext(app+'\n('+test.toString()+')();',{...sb,rootData});

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#072f38"><title>Stafræna eyjan</title>
+<style>
+:root{color-scheme:light;--dark:#102d34;--sea:#09575a;--muted:#52646a;--ink:#122e35;--paper:#fffdf7;--sand:#f5ebd2;--sun:#ffcf70;--blue:#d9edf7;--line:#bdc9c5;--green:#ccecd6;--alert:#993220;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#edf3e9;color:var(--ink);font:1.05rem/1.45 system-ui,-apple-system,sans-serif}button,select,input{font:inherit}button,select{cursor:pointer}button{min-height:50px;border:2px solid var(--ink);border-radius:12px;background:white;color:var(--ink);font-weight:700;padding:.5rem .8rem}button:hover:not([disabled]){background:#f5e4b5}button[disabled]{cursor:not-allowed;opacity:.58}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:4px solid #ae4500;outline-offset:4px}a{color:#084c63}h1,h2,h3,p{margin-top:0}h1{line-height:1.03;font-size:clamp(2.05rem,5vw,4rem);letter-spacing:-.04em;margin-bottom:.65rem}h2{line-height:1.15;margin-bottom:.6rem}h3{line-height:1.25;margin-bottom:.4rem}p{margin-bottom:.85rem}small,.small{font-size:.95rem}.muted{color:var(--muted)}.eyebrow{text-transform:uppercase;font-weight:850;font-size:.86rem;letter-spacing:.16em;margin-bottom:.65rem}
+.top{background:#0d343c;color:white;padding:.6rem max(1rem,calc((100vw - 1150px) / 2));display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}.brand{border:0;background:none;color:white;padding:.15rem .3rem;font-weight:850;white-space:nowrap}.brand:hover:not([disabled]){background:#254e54}.tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.tools button{background:#19454c;color:white;border-color:#86abb0;min-height:44px;padding:.25rem .55rem}.tools button:hover:not([disabled]){background:#315a62}
+main{max-width:1180px;margin:auto;padding:1rem 1.2rem 2rem}.hero{border:2px solid #0b3c42;border-radius:25px;background:#0d474d;color:white;display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;min-height:260px;align-items:center}.hero-copy{padding:1.6rem 1.9rem}.hero .eyebrow{color:#ffdc8c}.hero p{max-width:42ch}.hero button{background:var(--sun)}.hero-art{position:relative;align-self:stretch;display:grid;place-items:center;overflow:hidden;min-height:150px;background:radial-gradient(ellipse at center,#377679,#125359 58%,#0d474d 77%)}.hero-art svg{width:min(100%,410px);height:100%;max-height:280px}.hero-rover{position:absolute;right:4%;bottom:3%;width:min(25%,91px);filter:drop-shadow(0 5px 5px #082d34)}.hero-rover svg{display:block;width:100%;height:auto}.rover-options button{display:grid;justify-items:center;min-width:110px}.rover-options svg{width:72px;height:72px}.rover-options [aria-pressed="true"]{background:#d7ead2;border-color:#165c45}.map-head{margin:1.15rem 0 .65rem;display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}.map-head h2{margin:0}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.mapbtn{display:grid;grid-template-columns:76px 1fr;gap:.65rem;align-items:center;text-align:left;padding:.55rem .65rem;min-height:112px;border-radius:17px;border:2px solid #77918c;background:var(--paper)}.mapbtn svg{width:76px;height:76px}.mapbtn strong,.mapbtn span{display:block}.mapbtn .number{font-size:.86rem;letter-spacing:.08em;color:#435755;text-transform:uppercase}.mapbtn .desc{font-size:.94rem;font-weight:500}.mapbtn.done{border-color:#197346;background:#e9f7e8}.mapbtn.final{border-color:#996214;background:#fff5d3}.foot{display:flex;gap:.85rem;flex-wrap:wrap;margin-top:1rem;align-items:center}
+.panel{background:#fffdf7;border:2px solid #a1b3ad;border-radius:21px;padding:1rem 1.25rem;margin-bottom:.8rem}.mission-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.mission-head h2{margin:0}.breadcrumb{display:flex;align-items:center;gap:.75rem}.breadcrumb svg{width:56px;height:56px}.progress{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}.dot{display:grid;place-items:center;border:2px solid #566e6b;border-radius:50%;width:33px;height:33px;background:#fff;font-weight:800}.dot.current{background:#ffcd6b;border-color:#71461c}.dot.done{background:#caecd2}.guide{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:.65rem;align-items:center;background:#dceee5}.guide svg{width:58px;height:63px}.guide h3{margin:.1rem 0}.guide p{margin:.2rem 0}.steps{font-size:.91rem;color:#33534e;font-weight:800;letter-spacing:.035em}.actions,.options,.tabs,.choice-row,.levels{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.hint{background:#ffedb6;border:2px solid #8f651b;padding:.65rem .8rem;border-radius:10px;margin-top:.75rem;color:#432d04}.hint[hidden]{display:none}.task{min-height:240px}.goal{background:#f5ecd2;border:2px solid #b9a574;border-radius:15px;padding:.55rem .8rem;margin-bottom:.75rem;display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}.goal strong{font-size:1.05rem}.goal-icons{display:inline-flex;gap:.35rem;align-items:center}.goal .tile{height:46px;min-width:49px;font-size:1.4rem;padding:.1rem .3rem}.tile{display:inline-grid;place-items:center;min-width:72px;min-height:66px;font-size:1.6rem;line-height:1.05;background:#f1f8f5;border-radius:11px;border:2px solid #799792;padding:.3rem;vertical-align:middle}.tile small{display:block;font-size:.7rem;letter-spacing:.02em;font-weight:850}.selected,.tabs button[aria-pressed=true]{background:#d7ead2;border-color:#165c45;box-shadow:inset 0 0 0 2px #165c45}.tab-row{margin-bottom:.65rem}.tabs button{min-width:76px}.scrollbox{max-height:220px;overflow:auto;scrollbar-gutter:stable;border:2px solid #738d92;border-radius:14px;background:#e9f1f1;padding:.6rem}.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:.55rem}.results .tile{width:100%;min-height:73px}.flash{color:#1d4e40;min-height:1.5em;margin:.5rem 0 0;font-weight:760}.flash[data-bad=true]{color:#8e281d}.record{padding:.5rem 0;color:#155641;font-weight:750}.layout-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.mock-file{padding:.65rem;border:2px solid var(--line);border-radius:12px;background:#f6faf9;margin-bottom:.55rem}.mock-file strong{overflow-wrap:anywhere}.table-buttons{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}.table-buttons button{min-height:64px}.bigicon{font-size:1.55rem}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;background:#e3f1e9;border-radius:14px;padding:.6rem}.slot{min-height:110px;border:2px dashed #62827a;background:#fff;display:grid;justify-items:center;align-content:center;gap:.3rem}.slot.over{background:#ffedb6}.slot.matches{border-style:solid;border-color:#24734a;background:#e5f3de}.size0{font-size:1.22rem}.size1{font-size:1.9rem}.size2{font-size:2.45rem}.thumb{display:inline-flex;gap:.2rem;align-items:center}.frame{display:grid;place-items:center;gap:.15rem;min-height:152px;color:#fdfefa;border-radius:14px;background:#15394b;padding:.5rem}.frame .bigicon{font-size:3.8rem}.frame-badge{font-weight:750;background:#28586b;border-radius:999px;padding:.1rem .6rem}.slider{display:flex;align-items:center;gap:.6rem;margin:.6rem 0}.slider input{width:100%;min-height:44px;accent-color:#075b63;cursor:pointer}.safety-card{border-radius:14px;border:2px solid #a5b5ac;background:white;padding:.7rem;margin:.5rem 0;max-width:56rem}.safety-card h3{font-size:1.13rem}.choice-row button{min-height:65px;display:inline-flex;gap:.5rem;align-items:center}.success{background:#e7f2d5;border-color:#4d733b}.success-hero{display:grid;grid-template-columns:140px 1fr;gap:1rem;align-items:center}.success-hero svg{width:140px;height:140px}.level-card{min-width:165px;text-align:left;padding:.7rem .85rem;flex:1}.level-card span{display:block;font-weight:530}.level-card .lvl{font-size:1.22rem;font-weight:850}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hide-narrative .narrative{display:none}.hide-narrative .hero{min-height:180px}dialog{max-width:min(640px,95vw);max-height:88vh;overflow:auto;border:2px solid #284b4c;border-radius:19px;padding:1.1rem;color:var(--ink);background:white}dialog::backdrop{background:#09272dc9}dialog label{display:flex;gap:.6rem;align-items:flex-start;margin:.65rem 0;min-height:45px}dialog input[type=checkbox]{width:1.45rem;height:1.45rem;flex:none}dialog p{margin-bottom:.75rem}details{border:1px solid #adc1b9;border-radius:10px;padding:.6rem .8rem;margin:.55rem 0}summary{cursor:pointer;font-weight:750}.drag-token{touch-action:none;user-select:none}.drag-ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);border-radius:10px;background:#ffedb6;border:2px solid #795421;padding:.3rem .6rem;font-size:2rem;box-shadow:0 3px 8px #0004}.results .tile{min-width:0}.choice-row button,[data-hint]{scroll-margin:70px}.cue{outline:4px dashed #925100;outline-offset:2px}.previewimg{font-size:3rem;padding:.3rem}.badgebar{display:flex;gap:.25rem;align-items:center}.badgebar svg{width:35px;height:35px}.icon-button{white-space:nowrap}.full-progress{color:#efdf98;font-weight:760}.first{margin-bottom:0}.credit{margin-top:1rem;font-size:.9rem;color:#445750}
+ .mission-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}.mission-card{display:grid;justify-items:center;gap:.25rem;padding:.8rem .35rem;text-align:center;min-height:125px}.mission-card strong{font-size:1.15rem}.mission-card span:last-child{font-weight:550}.mission-icon{font-size:2rem;line-height:1.05;color:#07575d}.mission-card.mission-done{background:#e3f2dd;border-color:#276443}.mission-card.mission-done:hover{background:#cce7ba}
+@media(max-width:470px){.mission-picker{grid-template-columns:1fr}.mission-card{grid-template-columns:44px 1fr;gap:.2rem .55rem;text-align:left;justify-items:start;align-items:center;min-height:75px;padding:.6rem}.mission-icon{grid-row:span 2;justify-self:center}.mission-card span:last-child{grid-column:2}}
+@media(max-width:850px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.mapbtn svg{width:66px;height:66px}.mapbtn{grid-template-columns:66px 1fr}.hero-copy{padding:1.2rem}.guide{grid-template-columns:45px 1fr}.guide svg{width:43px;height:48px}.guide .actions{grid-column:2}}@media(max-width:540px){main{padding:.55rem .65rem 1.4rem}.top{padding:.35rem .5rem}.tools{gap:.25rem}.tools button{font-size:.88rem}.map{grid-template-columns:1fr}.mapbtn{min-height:82px}.hero{grid-template-columns:1fr}.hero-art{order:-1;min-height:110px;max-height:125px}.hero-art svg{height:125px}.panel{padding:.8rem}.layout-grid{grid-template-columns:1fr}.success-hero{grid-template-columns:72px 1fr}.success-hero svg{width:72px;height:72px}.board{gap:.3rem;padding:.4rem}.slot{padding:.2rem}.brand{font-size:.95rem}.tabs button{min-width:62px}.goal .tile{min-width:44px}}
+@media print{.top,.foot{display:none}main{max-width:none}}
+</style>
+</head>
+<body>
+<header class="top"><button id="home" class="brand" type="button">🏝 Stafræna eyjan</button><div class="tools"><button id="pause" type="button" aria-label="Taka pásu">⏸ Pása</button><button id="full" type="button" aria-label="Heilskjár">⛶ <span>Heilskjár</span></button><button id="settings" type="button">⚙ Stillingar</button></div></header>
+<main id="root" tabindex="-1"></main>
+<div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+<dialog id="dialog" aria-label="Stillingar og upplýsingar"></dialog>
+<script>/* Original offline pixel/vector art for Stafræna eyjan. All coordinates on a 128px grid. */
+(function (root) {
+  'use strict';
+  const N='#102333', L='#efffff', C='#68e5e8', G='#73eda9', Y='#ffca67', V='#bdb8ff', P='#ff89b3', B='#4d6278', A='#2b4760';
+  const box=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>';
+  const poly=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>';
+  const circ=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';
+  const line=(d,c=L,w=4)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const shadow=(f='#112638')=>'<ellipse cx="64" cy="109" rx="49" ry="9" fill="'+f+'" opacity=".82"/>';
+  const spark=(x,y,c=Y)=>poly('M'+x+' '+(y-10)+'l3 7 7 3-7 3-3 7-3-7-7-3 7-3z',c);
+  const card=(face,low)=>poly('M14 78 64 52 114 78v17l-50 24-50-24z',N)+poly('M19 80 64 57 109 80l-45 23z',face)+poly('M19 84 63 107v8L19 94z',low)+poly('M65 107 109 85v9l-44 21z',A);
+  const bolt=(x,y)=>circ(x,y,3,N)+circ(x-1,y-1,1,L);
+  const wheel=(x,y)=>circ(x,y,13,N)+circ(x,y,9,B)+circ(x,y,5,N)+line('M'+(x-3)+' '+y+'h6m-3-3v6',C,2);
+  const rover=(body,top,screen)=>shadow()+wheel(36,95)+wheel(93,95)+box(24,65,81,31,N,10)+box(29,69,71,18,body,6)+poly('M37 68l8-25h34l15 25z',N)+poly('M43 66l6-19h28l11 19z',top)+box(50,49,25,12,screen,4)+box(54,52,11,3,L,1)+box(33,72,9,7,L,2)+box(88,73,7,7,Y,2)+box(53,76,23,6,N,2)+line('M76 43V28l9-7',N,5)+circ(85,21,5,top)+spark(103,35,top);
+  const d={
+    kilja:shadow()+box(49,85,31,17,N,6)+box(43,98,13,9,C,3)+box(73,98,13,9,C,3)+line('M29 65 16 70v15m83-20 14 5v15',N,8)+circ(16,88,7,V)+circ(113,88,7,V)+box(23,37,82,54,N,15)+box(28,41,72,45,'#509add',12)+box(36,45,57,32,N,10)+box(43,55,10,9,C,3)+box(76,55,10,9,C,3)+line('M57 67q7 7 14 0',G,3)+box(50,79,28,4,L,2)+line('M65 37V24l-10-7',N,6)+circ(55,17,7,Y)+circ(53,15,2,L)+spark(99,27,C),
+    rover:rover('#3b99d9',C,'#146174'),
+    roverAlt:rover('#f18b6d',Y,'#85424e'),
+    dock:shadow()+card('#388ea8','#285a72')+poly('M25 73 66 52l31 15-42 21z','#d5a06a')+poly('M29 79 57 93l-9 5-27-15z',C)+line('M35 69l31 15m-24-20 31 15m-24-19 31 15m-24-20 31 15','#734d43',2.5)+box(45,45,9,26,N,2)+box(50,47,5,18,Y,2)+box(88,53,9,27,N,2)+box(93,55,5,18,Y,2)+poly('M57 78l24-12 22 5-6 10-23 11z',N)+poly('M62 77l20-8 16 4-4 5-20 9z',L)+poly('M70 80l16-8 5 3-15 8z','#419bd3')+box(62,22,5,34,N,2)+poly('M66 23l19 4-19 9z',P)+line('M28 95l11 5m58-9 7-3',C,3),
+    studio:shadow()+card('#636aaf','#444b83')+poly('M34 43l49-17 15 12v49L51 106 34 97z',N)+poly('M39 48l13 9v44l-13-7z','#895fbd')+poly('M55 56l38-15v43l-38 15z',V)+poly('M36 43l47-15 11 10-47 17z','#d5b0ff')+poly('M61 63l24-9v22l-24 9z',N)+poly('M65 66l16-6v13l-16 6z','#5ce2e5')+poly('M65 77l5-8 3 4 3-7 5 7-16 6z','#3663a5')+circ(75,64,2,Y)+poly('M70 85l10-4v9l-10 4z',N)+spark(106,32,P)+spark(27,46,V),
+    library:shadow()+card('#629591','#3b6666')+poly('M25 51l39-20 40 20v40l-39 20-40-20z',N)+poly('M30 55l32 17v31L30 87z','#46b399')+poly('M66 72l33-17v32l-33 17z','#30816f')+poly('M20 49l43-23 45 23-44 24z',N)+poly('M26 48l37-18 39 19-38 19z',G)+poly('M31 50l14-7 20 2 16-2 15 7-32 15z',L)+line('M45 46l19 13 17-13',A,3)+poly('M45 75l12 6v15l-12-6z',N)+poly('M78 74l13-6v13l-13 7z',N)+poly('M81 76l7-4v7l-7 3z',Y)+spark(109,41,G),
+    media:shadow()+card('#6273ac','#434d85')+poly('M49 51h31l9 40-24 12-25-12z',N)+poly('M54 55h21l8 34-18 9-19-9z',V)+line('M58 62h13m-15 10h17m-19 10h21','#5553a7',3)+box(57,43,16,13,N,2)+circ(66,35,24,N)+circ(66,35,19,'#768aff')+line('M52 43q25-1 26-21',L,3)+line('M66 35l18-15',N,4)+circ(86,18,5,Y)+poly('M63 82l12 5-12 5z',N)+spark(101,30,V)+spark(26,67,C),
+    comms:shadow()+card('#6c7fa2','#3e5579')+poly('M27 61l39-19 34 16v36l-36 18-37-18z',N)+poly('M32 65l31 15v26L32 91z','#6c9bd0')+poly('M67 79l28-15v27l-28 14z','#375473')+poly('M32 62l34-15 28 13-30 16z','#9dc9dc')+box(60,30,7,27,N,2)+circ(64,27,6,Y)+line('M51 32q-5-7 0-14m25 14q5-7 0-14',C,3.5)+line('M44 37q-10-12 0-24m40 24q10-12 0-24',C,3.5)+poly('M37 71l21 10v14L37 85z',N)+poly('M41 76l13 7v8l-13-7z',G)+line('M43 79l4 5 5 1','#24685b',1.5)+bolt(75,89)+bolt(84,85),
+    workshop:shadow()+card('#a4744d','#74513f')+poly('M25 56l39-23 40 23v35l-39 21-40-21z',N)+poly('M31 59l32 17v31L31 88z','#eaa264')+poly('M67 75l31-17v30l-31 17z','#9f574e')+poly('M20 53l43-23 46 23-44 23z',N)+poly('M26 52l37-18 40 19-38 19z',Y)+line('M43 51l19 8 20-9',N,5)+line('M61 59l6-12',N,5)+poly('M37 67l22 11v19L37 86z',N)+line('M41 74l14 7m-14 0 14 7','#98b4c6',2)+bolt(87,82)+spark(104,32,Y),
+    vault:shadow()+card('#526c8c','#334560')+poly('M27 53l39-22 37 20v40l-37 18-39-18z',N)+poly('M32 56l32 18v29L32 87z','#5e86a5')+poly('M67 74l31-18v32l-31 15z','#376077')+poly('M32 53l34-17 32 16-32 18z','#98bcce')+poly('M40 62l19 11v22L40 85z',N)+poly('M44 69l11 7v12l-11-6z',C)+circ(78,82,10,N)+circ(78,82,6,Y)+box(76,80,4,5,N,1)+spark(104,34,C),
+    badge:shadow()+poly('M30 81l-4 36 19-9 14 12 6-36zM63 84l6 36 14-12 19 9-4-36z',N)+poly('M33 87l-3 23 14-6 12 9 5-26zM67 87l5 26 12-9 14 6-3-23z','#fb9469')+poly('M64 13l13 7 17 1 5 15 12 10-5 15 1 15-15 7-10 12-16-3-15 4-11-12-16-5 1-17-6-14 11-11 5-16 17-1z',N)+circ(65,54,34,Y)+circ(65,54,27,'#d48a54')+circ(65,54,23,'#ffd67a')+poly('M64 32l6 15 16 1-12 11 4 16-14-9-14 9 4-16-12-11 16-1z',N)+spark(106,25,G),
+    beacon:shadow()+card('#4e777d','#38585c')+poly('M49 60h31l9 32-24 12-25-12z',N)+poly('M54 63h21l8 26-18 9-19-9z','#8eb9ce')+box(47,43,35,22,N,6)+box(52,46,25,14,Y,4)+circ(65,36,17,N)+circ(65,36,13,G)+circ(61,31,4,L)+line('M39 36H28m63 0h10M47 18l-7-7m43 7 7-7M65 12V5',Y,4)+spark(106,61,C),
+    island:shadow()+poly('M7 75l17-25 28-7 11-17 24 5 9 15 23 9 4 16-13 24-34 18-33-4-30-15z',N)+poly('M13 73l16-19 27-8 11-16 16 5 10 15 23 8 2 11-15 17-28 11-27-2-29-10z','#508d78')+poly('M28 69l19-10 17 2 13-11 16 5 12 12-13 12-21 8-20-5-18 1z','#85bd7f')+poly('M17 86l25 10 33 5 26-9-27 16-29-4-26-11z','#376680')+line('M30 78l16-6 12 4 18-8 19 1',Y,4)+circ(30,78,4,N)+circ(57,76,4,N)+circ(77,68,4,N)+circ(95,69,4,N)+poly('M57 46l10-19 11 21z',N)+poly('M62 43l6-12 5 12z',L)+spark(100,36,C)+line('M16 108l12 4m75-5 13-7',C,3)
+  };
+  const names=Object.freeze({kilja:'Kilja',rover:'Könnunarvagn',roverAlt:'Viðgerðarvagn',dock:'Bryggjan',studio:'Myndasmiðjan',library:'Skjalasafnið',media:'Miðlunarturninn',comms:'Samskiptastöðin',workshop:'Verkstæðið',vault:'Öryggishólfið',badge:'Merki',beacon:'Viti',island:'Stafræna eyjan'});
+  function svg(key) {
+    const inner=Object.hasOwn(d,key) ? d[key] : d.kilja;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" aria-hidden="true" focusable="false">'+inner+'</svg>';
+  }
+  const url=(key)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(key));
+  root.ISLAND_SPRITES=Object.freeze({svg,url,names,keys:Object.freeze(Object.keys(d))});
+})(globalThis);
+
+</script>
+<script>'use strict';
+const chapters=[
+ ['dock','Höfnin','Flipar, fletting og til baka','Pramminn kom með varahluti. Finndu réttu sendinguna á hafnarskjánum.','Opnið tvo örugga flipa í Chrome. Finnið réttan flipa, flettið niður og farið til baka.','⚓','dock'],
+ ['vault','Skjalageymslan','Möppur, skrár og viðhengi','Finndu rétta skrá og festu hana við á réttum stað.','Finnið hlutlausa æfingamynd í Niðurhali og hengið við æfingaverkefni í Teams.','📁','files'],
+ ['studio','Myndasmiðjan','Færa, breyta stærð og afturkalla','Vegvísarnir skemmdust í storminum. Settu myndirnar aftur í rétta röð og stærð.','Færið mynd á PowerPoint-glæru, breytið stærð frá horni og prófið Ctrl+Z.','🖼','art'],
+ ['media','Miðlaturninn','Spila, stöðva og færa til á tímalínu','Finndu myndirnar úr upptökunni til að sjá hvað bilaði.','Á stuttu, skólavænu myndbandi: færið tímalínu og stöðvið á viðmiðunarmynd.','🎞','media'],
+ ['comms','Sendistöðin','Öruggt val og að athuga heimild','Ekki eru öll boð áreiðanleg. Skoðaðu þau áður en þú sendir áfram.','Notið uppspunnin dæmi. Æfið að stoppa, skoða og spyrja, án raunverulegra persónugagna.','🛡','safe'],
+ ['beacon','Vitinn','Lokaverkefni: sameinuð tölvufærni','Gerðu við vitann. Notaðu það sem þú hefur lært og skilaðu viðgerðarskýrslu.','Finnið hlutlausa mynd, setjið hana á glæru og skilið tilbúnu æfingaverkefni í Teams.','🏮','final']
+].map(([key,name,skill,story,transfer,icon,game])=>({key,name,skill,story,transfer,icon,game}));
+const levels=[['●','Leiðsögn','Færri valkostir, skýr fyrirmynd.'],['●●','Æfing','Fleiri valkostir og lengri verkraðir.'],['●●●','Sjálfstætt','Svipuð svör og fleiri skref.']];
+const iconNames={'⚓':'akkeri','🧭':'áttaviti','🔧':'skiptilykill','🧰':'verkfærakista','💡':'pera','⛵':'seglbátur','📡':'loftnet','🔋':'rafhlaða','🌊':'alda','🏔':'fjall','🐟':'fiskur','🗺':'kort','🛟':'björgunarhringur','⚙':'tannhjól','🔦':'vasaljós','🔑':'lykill','⭐':'stjarna','🌙':'tungl','📷':'myndavél','🌿':'lauf','🏝':'eyja','🛰':'gervitungl','🌈':'regnbogi','☁':'ský','🔺':'þríhyrningur','■':'ferningur','●':'hringur','◆':'tígull','⬢':'sexhyrningur','▤':'kort','📁':'mappa','📄':'skrá','📎':'viðhengi'};
+const symbols=Object.keys(iconNames).slice(0,23);
+const letters='ABCDEFGHKMNP';
+const root=document.querySelector('#root'),dialog=document.querySelector('#dialog'),announcer=document.querySelector('#announcer');
+const key='stafraena-eyjan-1', fresh=()=>({marks:{},current:null,view:'map',settings:{silent:true,narrative:true,coach:true,auto:false,rover:'rover'},used:{},drafts:{},last:0});
+let save=fresh(),storageOk=true,mediaTimer=0,advanceTimer=0,speaking=false;
+try{localStorage.setItem(key+'-test','1');localStorage.removeItem(key+'-test');const o=JSON.parse(localStorage.getItem(key)||'null');if(o&&typeof o==='object') save={...fresh(),...o,settings:{...fresh().settings,...o.settings}}}catch{storageOk=false}
+if(!save.marks||Array.isArray(save.marks))save.marks={};
+if(!save.used)save.used={};
+if(!save.drafts)save.drafts={};
+if(!Number.isInteger(save.last)||save.last<0||save.last>5)save.last=0;
+if(!['map','levels','missions','play','success'].includes(save.view))save.view='map';
+if(!save.current||!Number.isInteger(save.current.c)||save.current.c<0||save.current.c>5||!Number.isInteger(save.current.l)||save.current.l<0||save.current.l>2||!Number.isInteger(save.current.m)||save.current.m<0||save.current.m>2||!Number.isInteger(save.current.step)||save.current.step<0||!save.current.state){save.current=null;if(['play','success'].includes(save.view))save.view='map'}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=id=>document.getElementById(id);
+const bound=(id,f)=>get(id)?.addEventListener('click',f);
+const on=(sel,f)=>root.querySelectorAll(sel).forEach(e=>e.addEventListener('click',()=>f(e)));
+function persist(){try{localStorage.setItem(key,JSON.stringify(save))}catch{storageOk=false}}
+const sprite=(n,f='🏝')=>globalThis.ISLAND_SPRITES?.svg(n)||'<span class="bigicon" aria-hidden="true">'+f+'</span>';
+const label=s=>iconNames[s]||s;
+const mkey=(c,l,m)=>[c,l,m].join('-'),count=(c,l)=>[0,1,2].filter(m=>save.marks[mkey(c,l,m)]).length,chapterDone=c=>[0,1,2].some(l=>count(c,l)===3),badgeCount=()=>chapters.filter((_,i)=>chapterDone(i)).length,nextMission=(c,l)=>[0,1,2].find(m=>!save.marks[mkey(c,l,m)])??0;
+function announce(s){announcer.textContent=s}
+function stopAudio(){if('speechSynthesis'in window)speechSynthesis.cancel();speaking=false}
+function say(t){const v=window.speechSynthesis?.getVoices().find(v=>/^is([-_]|$)/i.test(v.lang));if(!v){flash('Íslensk rödd fannst ekki í tækinu.');return}if(speaking){stopAudio();return}const utter=new SpeechSynthesisUtterance(t);utter.lang='is-IS';utter.voice=v;utter.rate=.87;utter.onend=utter.onerror=()=>{speaking=false};speaking=true;speechSynthesis.speak(utter)}
+function ring(){if(save.settings.silent)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=480;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(.045,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.23);o.start();o.stop(ctx.currentTime+.23);o.onended=()=>ctx.close()}catch{}}
+function haltMedia(){clearInterval(mediaTimer);mediaTimer=0}
+function go(v,focus=true){haltMedia();clearTimeout(advanceTimer);stopAudio();save.view=v;paint(focus)}
+const btn=(id,t,h=false,x='')=>'<button type="button" id="'+id+'"'+(h?' data-hint':'')+' '+x+'>'+t+'</button>';
+const tag=(s,b)=>'<span class="tile"><span aria-hidden="true">'+s+'</span><span class="visually-hidden">'+esc(label(s))+'</span>'+(b?'<small>'+esc(b)+'</small>':'')+'</span>';
+const goals=g=>'<div class="goal"><strong>🎯 Fyrirmynd</strong><span class="goal-icons">'+g.map(x=>Array.isArray(x)?tag(x[0],x[1]):tag(x)).join('')+'</span></div>';
+function rand(s){return ()=>(s=(Math.imul(1664525,s)+1013904223)>>>0)/4294967296}
+function shuffle(a,s){const r=rand(s),b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const seed=r=>99173+r.c*1199+r.l*913+r.m*347+r.step*89;
+const finals=[['dock','copy','files'],['art','media','copy','files'],['dock','art','media','safe','copy','files']];
+const scenario=r=>r.c<5?chapters[r.c].game:finals[r.l][r.step];
+function setup(r){r.message='';r.bad=false;r.state=initial[scenario(r)](r)}
+function stash(){const r=save.current;if(r&&!r.finished)save.drafts[mkey(r.c,r.l,r.m)]=r;}
+function startMission(c,l,m=nextMission(c,l)){
+ stash();const k=mkey(c,l,m),legacy=c+'-'+l,d=save.drafts[k]??(save.drafts[legacy]?.m===m?save.drafts[legacy]:null);
+ if(d&&!d.finished){save.current=d;delete save.drafts[legacy]}else{save.current={c,l,m,step:0,state:{},finished:false};setup(save.current)}
+ save.last=c;save.level=l;go('play')
+}
+function flash(t='',bad=false){const f=get('flash');if(f){f.textContent=t;f.dataset.bad=String(bad)}if(save.view==='play'&&save.current){save.current.message=t;save.current.bad=bad;persist()}if(t)announce(t)}
+const again=t=>flash(t||'Reyndu aftur. Berðu saman við fyrirmyndina.',true);
+function completed(){haltMedia();const r=save.current;if(!r||r.finished)return;if(r.c===5&&r.step+1<finals[r.l].length){r.step++;setup(r);go('play');announce('Skref lokið. Næsta skref í vitanum.');ring();return}r.finished=true;delete save.drafts[mkey(r.c,r.l,r.m)];save.marks[mkey(r.c,r.l,r.m)]=true;go('success');announce('Verkefni lokið.');ring();if(save.settings.auto&&count(r.c,r.l)<3)advanceTimer=setTimeout(()=>{if(save.view==='success'&&!dialog.open&&save.current===r)startMission(r.c,r.l)},1900)}
+function rerender(id){paint(false);if(id)get(id)?.focus({preventScroll:true})}
+function mapView(){
+ root.innerHTML='<section class="hero"><div class="hero-copy"><p class="eyebrow">Leiðangur · 6 stöðvar</p><h1>Stafræna eyjan</h1><p class="narrative">Stormurinn slökkti á vitanum. Farðu með Kilju milli stöðva, finndu varahlutina og komdu ljósinu aftur af stað.</p>'+
+ (save.current?btn('resume','⏵ Halda áfram'):btn('start','⏵ Byrja á höfninni'))+
+ '<p class="full-progress first" style="margin-top:.65rem">🏅 '+badgeCount()+' / 6 stöðvar · ✓ '+Object.keys(save.marks).length+' / 54 verkefni</p></div><div class="hero-art">'+sprite('island')+'<div class="hero-rover" aria-hidden="true">'+sprite(save.settings.rover,'🤖')+'</div></div></section>'+
+ '<div class="map-head"><h2>Kort eyjunnar</h2><span class="muted">Veldu stöð og stig</span></div><nav class="map" aria-label="Stöðvar eyjunnar">'+chapters.map((c,i)=>'<button type="button" class="mapbtn '+(chapterDone(i)?'done ':'')+(i===5?'final':'')+'" data-chapter="'+i+'">'+sprite(c.key,c.icon)+'<span><span class="number">'+(chapterDone(i)?'✓ Lokið · ':'Stöð ')+(i+1)+'</span><strong>'+c.name+'</strong><span class="desc">'+c.skill+'</span></span></button>').join('')+'</nav>'+
+ '<div class="foot">'+btn('teacher','📋 Kennarahorn')+btn('passport','🏅 Leiðangursbók')+(storageOk?'':'<strong>Framvinda vistast ekki þegar þú lokar glugganum.</strong>')+'</div>';
+ bound('resume',()=>go(save.current.finished?'success':'play'));bound('start',()=>{const c=chapters.findIndex((_,i)=>!chapterDone(i));startMission(Math.max(c,0),0)});
+ bound('teacher',teacher);bound('passport',passport);on('[data-chapter]',b=>showLevels(+b.dataset.chapter));
+}
+function showLevels(i){save.last=i;go('levels')}
+function levelsView(){
+ const c=chapters[save.last];root.innerHTML='<div class="panel success-hero">'+sprite(c.key,c.icon)+'<div><p class="eyebrow">Stöð '+(save.last+1)+'</p><h2>'+c.name+'</h2><p><strong>'+c.skill+'</strong></p><p class="narrative">'+c.story+'</p></div></div>'+
+ '<section class="panel"><h3>Veldu stig</h3><div class="levels">'+levels.map(([s,n,d],i)=>'<button type="button" class="level-card" data-level="'+i+'"><span class="lvl">'+s+' '+n+'</span><span>'+d+'</span><span>'+count(save.last,i)+'/3 verkefni</span></button>').join('')+'</div><div class="foot">'+btn('mapback','🗺 Kort')+'</div></section>';
+ bound('mapback',()=>go('map'));
+ on('[data-level]',b=>{save.level=+b.dataset.level;go('missions')});
+}
+const missionIcons=['●','◆','★'];
+function missionsView(){
+ const c=save.last,l=Number.isInteger(save.level)&&save.level>=0&&save.level<3?save.level:0;
+ const ch=chapters[c],now=save.current;
+ root.innerHTML='<div class="panel success-hero">'+sprite(ch.key,ch.icon)+'<div><p class="eyebrow">Stöð '+(c+1)+' · '+levels[l][1]+'</p><h2>'+ch.name+'</h2><p>'+ch.skill+'</p></div></div><section class="panel"><h3>Veldu verkefni</h3><div class="mission-picker">'+missionIcons.map((ico,m)=>{
+  const k=mkey(c,l,m),ready=save.marks[k],started=!!(save.drafts[k]||(now&&!now.finished&&now.c===c&&now.l===l&&now.m===m)),msg=ready?'✓ Klárað · spila aftur':started?'⏵ Halda áfram':'Byrja';
+  return '<button type="button" class="mission-card '+(ready?'mission-done':'')+'" data-mission="'+m+'"><span class="mission-icon" aria-hidden="true">'+ico+'</span><strong>Verkefni '+(m+1)+'</strong><span>'+msg+'</span></button>';
+ }).join('')+'</div><div class="foot">'+btn('levelback','▤ Velja stig')+btn('mapback','🗺 Kort')+'</div></section>';
+ bound('levelback',()=>go('levels'));bound('mapback',()=>go('map'));on('[data-mission]',b=>startMission(c,l,+b.dataset.mission));
+}
+function playView(){
+ const r=save.current;if(!r){go('map');return}if(r.finished){go('success');return}
+ const c=chapters[r.c],t=games[scenario(r)](r);
+ const dots=[0,1,2].map(i=>'<span class="dot '+(i===r.m?'current ':'')+(save.marks[mkey(r.c,r.l,i)]?'done':'')+'" aria-label="Verkefni '+(i+1)+(i===r.m?', núverandi':'')+'">'+(save.marks[mkey(r.c,r.l,i)]?'✓':i+1)+'</span>').join('');
+ root.innerHTML='<section class="panel mission-head"><div class="breadcrumb">'+sprite(c.key,c.icon)+'<div><p class="eyebrow first">'+levels[r.l][1]+' · Verkefni '+(r.m+1)+' / 3'+(r.c===5?' · Skref '+(r.step+1)+' / '+finals[r.l].length:'')+'</p><h2>'+c.name+'</h2></div></div><div class="progress">'+dots+btn('mapback','🗺 Kort')+'</div></section>'+
+ '<section class="panel guide" aria-label="Verkefnaleiðbeiningar">'+sprite('kilja','🤖')+'<div><div class="steps">'+t.path+'</div><h3>'+t.title+'</h3><p>'+t.instruction+'</p></div><div class="actions">'+(save.settings.coach?btn('hint','💡 Vísbending'):'')+btn('speak','🔊 Hlusta')+'</div>'+(save.settings.coach?'<div class="hint" id="hintbox" hidden style="grid-column:1/-1"></div>':'')+'</section>'+
+ '<section class="panel task" aria-label="Vinnusvæði">'+t.html+'<p id="flash" class="flash" aria-hidden="true" data-bad="'+r.bad+'">'+esc(r.message)+'</p></section>';
+ bound('mapback',()=>go('map'));bound('speak',()=>say(t.title+'. '+t.instruction));bound('hint',()=>{save.used[mkey(r.c,r.l,r.m)]=true;const h=get('hintbox');h.hidden=false;h.textContent=t.hint;const el=root.querySelector('[data-hint]');if(el){el.classList.add('cue');el.scrollIntoView({block:'nearest',behavior:'instant'});}persist();announce(t.hint)});t.bind?.();
+}
+function successView(){
+ const r=save.current;if(!r){go('map');return}
+ const c=chapters[r.c],done=count(r.c,r.l)===3,full=badgeCount()===6;
+ root.innerHTML='<section class="panel success success-hero">'+sprite(full?'beacon':'badge','🏅')+'<div><p class="eyebrow">'+c.name+' · '+count(r.c,r.l)+'/3</p><h2>'+(full?'Vitinn lýsir!':done?'Stigi lokið!':'Verkefni lokið!')+'</h2><p>'+(full?'Þú hefur lokið að minnsta kosti einu stigi á öllum stöðvunum.':done?'Þú kláraðir þrjú verkefni á þessu stigi.':'Kilja er komin einu skrefi nær því að kveikja á vitanum.')+'</p></div></section>'+
+ '<section class="panel"><div class="actions">'+(!done?btn('nextMission','⏵ Næsta verkefni'):r.c<5?btn('nextChapter','⏵ Næsta stöð'):'')+btn('otherMission','▤ Velja verkefni')+btn('picker','Velja stig')+btn('mapback','🗺 Kort')+'</div><details><summary>Prófaðu í alvöru forriti</summary><p>'+c.transfer+'</p></details></section>';
+ bound('nextMission',()=>startMission(r.c,r.l));bound('nextChapter',()=>showLevels(r.c+1));bound('otherMission',()=>{save.last=r.c;save.level=r.l;go('missions')});bound('picker',()=>showLevels(r.c));bound('mapback',()=>go('map'));
+}
+function paint(focus=false){document.body.classList.toggle('hide-narrative',!save.settings.narrative);if(save.view==='play')playView();else if(save.view==='levels')levelsView();else if(save.view==='missions')missionsView();else if(save.view==='success')successView();else mapView();persist();if(focus){window.scrollTo(0,0);const t=root.querySelector('h1,h2');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
+function modal(html){dialog.innerHTML=html;if(!dialog.open)dialog.showModal();bound('dialogClose',()=>dialog.close())}
+function passport(){modal('<h2>Leiðangursbók</h2><p>Lokið á hverju stigi. Vistað aðeins hér í vafranum, ef hann leyfir.</p>'+chapters.map((c,i)=>'<details><summary>'+(chapterDone(i)?'🏅 ':'')+c.name+'</summary><ul>'+levels.map((l,j)=>'<li>'+l[1]+': '+count(i,j)+'/3; vísbending valin í '+[0,1,2].filter(m=>save.used[mkey(i,j,m)]).length+' verkefnum</li>').join('')+'</ul></details>').join('')+btn('dialogClose','Loka'))}
+function settings(){
+ modal('<h2>Stillingar</h2><label><input id="sounds" type="checkbox" '+(!save.settings.silent?'checked':'')+'> Hljóðmerki við lok verkefnis</label><label><input id="stories" type="checkbox" '+(save.settings.narrative?'checked':'')+'> Sýna sögu</label><label><input id="hints" type="checkbox" '+(save.settings.coach?'checked':'')+'> Sýna hnapp fyrir vísbendingar</label><label><input id="auto" type="checkbox" '+(save.settings.auto?'checked':'')+'> Fara sjálfkrafa í næsta verkefni á sama stigi</label><p class="muted">Upplestur krefst íslenskrar raddar í tækinu.</p><h3>Veldu farartæki</h3><div class="actions rover-options">'+['rover','roverAlt'].map((n,i)=>btn('rover'+i,sprite(n)+'<span>Farartæki '+(i+1)+'</span>',false,'aria-pressed="'+(save.settings.rover===n)+'"')).join('')+'</div><p></p><div class="actions">'+btn('dialogClose','Til baka')+btn('resetProgress','Hreinsa framvindu')+'</div>');
+ for(const [id,k,not] of [['sounds','silent',true],['stories','narrative',false],['hints','coach',false],['auto','auto',false]])get(id).onchange=e=>{save.settings[k]=not?!e.target.checked:e.target.checked;paint(false)};
+ for(const [i,n] of ['rover','roverAlt'].entries())bound('rover'+i,()=>{save.settings.rover=n;persist();paint(false);settings();get('rover'+i)?.focus()});
+ bound('resetProgress',()=>{modal('<h2>Hreinsa framvindu?</h2><p>Öll merki á þessu tæki verða fjarlægð. Þetta hefur ekki áhrif á aðra vafra eða tæki.</p><div class="actions">'+btn('confirmedReset','Já, hreinsa')+btn('dialogClose','Nei')+'</div>');bound('confirmedReset',()=>{save={...fresh(),settings:save.settings};dialog.close();go('map')})});
+}
+function teacher(){modal('<h2>Kennarahorn</h2><p><strong>Miðið við 15–20 mínútur í senn.</strong> Sýnið eina aðgerð. Prófið saman. Látið nemandann leysa nýtt dæmi og gefið tíma áður en þið hjálpið.</p><p>Merki sýna framvindu í leiknum, ekki sjálfstæða færni í raunforriti. Prófið þar líka.</p>'+chapters.map(c=>'<details><summary>'+c.name+' · '+c.skill+'</summary><p>'+c.transfer+'</p></details>').join('')+'<p>Enginn innsláttur nemendanafna. Framvinda helst í vafranum, ef hann leyfir.</p>'+btn('dialogClose','Loka'))}
+bound('home',()=>go('map'));bound('settings',()=>{haltMedia();if(save.view==='play')rerender();settings()});
+bound('pause',()=>{haltMedia();stopAudio();if(save.view==='play')rerender();modal('<h2>⏸ Pása</h2><p>Hvíldu augun, réttu úr þér eða fáðu þér vatn. Haltu áfram þegar þú vilt.</p>'+btn('dialogClose','⏵ Halda áfram'));persist()});
+bound('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error()}catch{modal('<h2>Heilskjár er ekki tiltækur</h2><p>Notaðu heilskjáhnappinn á Chromebook eða í vafranum.</p>'+btn('dialogClose','Loka'))}});
+document.addEventListener('fullscreenchange',()=>{const b=get('full');b.textContent=document.fullscreenElement?'⛶ Hætta í heilskjá':'⛶ Heilskjár';b.setAttribute('aria-label',document.fullscreenElement?'Hætta í heilskjá':'Heilskjár')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){const wasPlaying=!!mediaTimer;haltMedia();stopAudio();if(wasPlaying&&save.view==='play'&&save.current&&scenario(save.current)==='media')rerender();persist()}});
+
+const initial={
+ dock:()=>({tab:0,seq:0,detail:-1,scroll:0,returning:false}),
+ files:()=>({view:'folders',folder:-1,sub:-1,selected:-1,downloaded:false,chosen:-1,filter:false}),
+ art:r=>{const d=artData(r);return {selected:-1,slots:d.repair?d.target.slice():[null,null,null],sizes:d.repair?d.targetSizes.slice():[0,0,0],history:[],fixed:false,repair:d.repair,resize:false}},
+ media:()=>({pos:0,captured:0}),
+ safe:()=>({phase:0,open:-1,verified:false}),
+ copy:()=>({selected:-1,clip:-1,pasted:[],active:0})
+};
+function dockData(r){
+ const l=r.l,m=r.m,seed0=seed(r),tabs=[2,3,4][l],n=[12,22,32][l],num=l===0?1:l===1?2:3;
+ const rec=shuffle(symbols,seed0).slice(0,num).map((g,i)=>({g,b:letters[(i*3+m+3)%letters.length],tab:(m+1+i*(l===2?2:1))%tabs,idx:n-1-(i+m*3)%Math.floor(n/3)}));
+ const cards=Array.from({length:tabs},(_,j)=>Array.from({length:n},(_,i)=>({g:symbols[(i*17+j*9+m*11)%symbols.length],b:String(i%9+1)})));
+ for(const [i,e] of rec.entries()){cards[e.tab][e.idx]=e;cards[e.tab][(e.idx+7)%n]={g:e.g,b:letters[(letters.indexOf(e.b)+1)%letters.length]};if(l>0)cards[(e.tab+1)%tabs][(i*5+7)%n]={g:e.g,b:e.b==='K'?'A':'K'}}
+ return{rec,cards,tabs};
+}
+function dock(r){
+ const s=r.state,d=dockData(r),e=d.rec[Math.min(s.seq,d.rec.length-1)],list=d.cards[s.tab],selected=list[s.detail];
+ const tabIcons=['⚓','🧭','⛵','🛟'];
+ const hint=s.returning?'Notaðu Til baka til að fara aftur á yfirlitið.':selected?'Smelltu á Safna ef báðir hlutar passa; annars á Til baka.':s.tab!==e.tab?'Prófaðu flipann með '+label(tabIcons[e.tab])+'.':'Skrunaðu neðar. Leitaðu að '+label(e.g)+' með '+e.b+'.';
+ return{path:'▤ Flipar  ·  ↕ Fletting  ·  ↶ Til baka',title:s.returning?'Farðu aftur á yfirlitið':selected?'Berðu saman gripinn við fyrirmynd':'Finndu næsta grip á höfninni',
+ instruction:s.returning?'Veldu Til baka.':selected?'Ef mynd og merki passa skaltu safna. Annars, farðu til baka.':'Skiptu um flipa og flettu niður. Veldu sams konar grip og merki.',
+ hint,
+ html:goals([[e.g,e.b]])+'<div class="record" aria-label="Gripir fundnir">✓ '+s.seq+' / '+d.rec.length+'</div>'+
+ (s.returning?'<div class="mock-file"><p>✅ Allir gripir fundnir.</p>'+btn('dockReturn','↶ Til baka',true)+'</div>':
+ selected?'<div class="mock-file"><h3>Forskoðun</h3>'+tag(selected.g,selected.b)+'<div class="foot">'+btn('dockBack','↶ Til baka',selected!==e)+btn('collect','＋ Safna',selected===e)+'</div></div>':
+ '<div class="tabs tab-row" role="group" aria-label="Hafnarflipar">'+d.cards.map((_,j)=>btn('tab'+j,tabIcons[j]+' '+(j+1),j===e.tab&&s.tab!==e.tab,'data-tab="'+j+'" aria-pressed="'+(s.tab===j)+'" aria-label="Flipi '+(j+1)+', '+label(tabIcons[j])+'"')).join('')+'</div><div class="scrollbox" id="scrollList" tabindex="0" aria-label="Sendingar, flettu niður" '+(s.tab===e.tab?'data-hint':'')+'><div class="results" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+list.map((f,i)=>btn('dockCard'+i,'<span aria-hidden="true">'+f.g+'</span><small>'+f.b+'</small>',false,'class="tile" data-dock="'+i+'" aria-label="'+label(f.g)+' '+f.b+'"')).join('')+'</div></div>'),
+ bind(){
+  if(get('scrollList')){get('scrollList').scrollTop=s.scroll;get('scrollList').addEventListener('scroll',()=>{s.scroll=get('scrollList').scrollTop;persist()})}
+  on('[data-tab]',b=>{s.tab=+b.dataset.tab;s.scroll=0;r.message='';rerender(b.id)});
+  on('[data-dock]',b=>{s.detail=+b.dataset.dock;r.message='';rerender('collect')});
+  bound('dockBack',()=>{const i=s.detail;s.detail=-1;r.message='';rerender('dockCard'+i)});
+  bound('collect',()=>{if(selected!==e){again('Mynd eða merki passar ekki. Farðu til baka.');return}if(++s.seq===d.rec.length){if(r.l===0&&r.m===0){completed();return}s.returning=true;}const prev=s.detail;s.detail=-1;r.message='';rerender(s.returning?'dockReturn':'dockCard'+prev);flash('✓ Grip bætt í safnið.')});
+  bound('dockReturn',completed);
+ }};
+}
+const folderTokens=['⚓','🧰','🏝','🧭','🌊'];
+const fileTokens=['⭐','🔑','🔦','📷','🔋','🗺','🌙','🛟','🛰','⚙','🧭','🏔'];
+function fileData(r){
+ const {l,m}=r,base=seed(r),count=[2,3,5][l],subCount=l?2:1,n=[5,8,12][l],folder=(m+l+1)%count,sub=l?(m+l)%2:0,target=(m*3+l+2)%n;
+ const cells=Array.from({length:count},(_,a)=>Array.from({length:subCount},(_,b)=>shuffle(fileTokens,base+a*31+b*11).slice(0,n).map((g,i)=>({g,v:'0'+(i%3+1),token:folderTokens[a],sub:b,uid:a+'-'+b+'-'+i}))));
+ const wanted=cells[folder][sub][target];wanted.v=l===2?'03':l===1?'02':'01';
+ if(l>0){const s=cells[folder][sub][(target+2)%n];s.g=wanted.g;s.v=l===2?'02':'01';}
+ if(l===2){const s=cells[folder][sub][(target+4)%n];s.g=wanted.g;s.v='01'}
+ const fake=Array.from({length:[2,4,7][l]},(_,i)=>({g:i%2===0?wanted.g:fileTokens[(i+m+2)%fileTokens.length],v:i===0?wanted.v:'0'+((+wanted.v+i)%3+1),uid:'old'+i,when:i===0?'Í gær':'Eldri '+i}));
+ const tray=shuffle([...fake,{...wanted,when:'Nýtt'}],base+37);
+ const box=(m+l+1)%3;
+ return{count,subCount,n,folder,sub,target,wanted,cells,tray,box};
+}
+function files(r){
+ const s=r.state,d=fileData(r),list=d.cells[s.folder]?.[s.sub],sel=list?.[s.selected],tray=s.filter?d.tray.filter(f=>f.when==='Nýtt'):d.tray,chosen=d.tray[s.chosen],target=d.wanted;
+ const filename=f=>label(f.g)+'-'+f.v+'.png';
+ let hint='',tit='',instruction='',content='';
+ const folder=s.folder>=0?folderTokens[s.folder]:'';
+ const mainGoal=goals([[folderTokens[d.folder],r.l?'➊ '+(d.sub+1):''],[target.g,target.v],...(r.l===2?[[['🏝','📡','⚓'][d.box],'']]:[])]);
+ const fileList=(arr,type)=>'<div class="table-buttons">'+arr.map(f=>btn(type+f.uid,'<span class="bigicon" aria-hidden="true">'+f.g+'</span> <strong>'+f.v+'</strong>'+(f.when?'<br><small>'+(f.when==='Nýtt'?'⬇ ': '◷ ')+f.when+'</small>':''),f.uid===target.uid,'data-'+type+'="'+f.uid+'" aria-label="'+esc(filename(f)+(f.when?', '+f.when:''))+'"')).join('')+'</div>';
+ if(s.view==='folders'){
+  tit='Opnaðu rétta möppu';instruction='Berðu möpputáknið saman við fyrsta táknið í fyrirmyndinni.';hint='Veldu möppuna með '+label(folderTokens[d.folder])+'.';
+  content='<div class="table-buttons">'+folderTokens.slice(0,d.count).map((g,i)=>btn('folder'+i,'📁 <span class="bigicon">'+g+'</span>',i===d.folder,'data-folder="'+i+'" aria-label="Mappa: '+label(g)+'"')).join('')+'</div>';
+ }else if(s.view==='sub'){
+  tit='Opnaðu undirmöppu';instruction='Veldu númerið sem fylgir möppunni í fyrirmyndinni.';hint='Leitaðu að undirmöppu '+(d.sub+1)+' í réttu möppunni.';
+  content='<p class="small">📁 '+folder+'</p><div class="options">'+btn('parentFolder','↶ Möppur',s.folder!==d.folder)+['1','2'].map((n,i)=>btn('sub'+i,'📁 '+n,s.folder===d.folder&&i===d.sub,'data-sub="'+i+'"')).join('')+'</div>';
+ }else if(s.view==='list'){
+  tit='Veldu skrá til að forskoða';instruction='Leitaðu að réttri mynd og útgáfunúmeri.';hint=s.folder!==d.folder||s.sub!==d.sub?'Farðu til baka í rétta möppu.':'Leitaðu að '+label(target.g)+' með númeri '+target.v+'.';
+  content='<p class="small">📁 '+folder+(r.l?' / '+(s.sub+1):'')+'</p>'+btn('parentList','↶ Til baka',s.folder!==d.folder||s.sub!==d.sub)+'<div class="foot" style="display:block">'+fileList(list,'pick')+'</div>';
+ }else if(s.view==='preview'){
+  tit='Athugaðu skrána';instruction='Sæktu skrána ef myndin, númerið og mappan passa.';hint=sel?.uid===target.uid?'Smelltu á Sækja.':'Farðu til baka og leitaðu aftur.';
+  content='<div class="mock-file"><div class="previewimg" aria-hidden="true">'+sel.g+'</div><strong>'+esc(filename(sel))+'</strong></div><div class="options">'+btn('previewBack','↶ Til baka',sel.uid!==target.uid)+btn('download','⬇ Sækja',sel.uid===target.uid)+'</div>';
+ }else if(s.view==='downloaded'){
+  tit='Finndu niðurhalið';instruction='Opnaðu niðurhal til að finna skrána sem þú sóttir.';hint='Smelltu á Niðurhal, örina niður.';
+  content='<div class="mock-file">✓ <span aria-hidden="true">'+target.g+'</span> '+esc(filename(target))+'</div>'+btn('downloads','⬇ Niðurhal',true);
+ }else if(s.view==='tray'){
+  tit='Veldu nýju skrána í Niðurhali';instruction='Berðu saman mynd og númer. Veldu skrána sem er merkt Nýtt.';hint=r.l>0?'Þú getur síað eftir nýjum skrám. Veldu síðan skrá með réttri mynd og númeri.':'Veldu réttu myndina með niðurhalsör.';
+  content=(r.l>0?btn('filter',s.filter?'⬇ Sýni nýjar · Sýna allar':'⊞ Sía: Nýtt',!s.filter,'aria-pressed="'+s.filter+'"'):'')+'<div class="foot" style="display:block">'+fileList(tray,'tray')+'</div>';
+ }else if(s.view==='attach'){
+  tit='Hengdu réttu skrána við';instruction='Athugaðu skrána aftur áður en þú hengir hana við.';hint=chosen?.uid===target.uid?'Veldu Hengja við.':'Farðu aftur í Niðurhal og veldu nýju skrána.';
+  content='<div class="mock-file"><div class="previewimg" aria-hidden="true">'+chosen.g+'</div><strong>'+esc(filename(chosen))+'</strong> · '+chosen.when+'</div><div class="options">'+btn('trayBack','↶ Niðurhal',chosen.uid!==target.uid)+btn('attach','📎 Hengja við',chosen.uid===target.uid)+'</div>';
+ }else{
+  tit='Skilaðu í rétt hólf';instruction='Veldu hólfið með síðasta tákninu á fyrirmyndinni.';hint='Veldu skilahólfið með '+label(['🏝','📡','⚓'][d.box])+'.';
+  content='<div class="mock-file">✓ 📎 '+esc(filename(target))+'</div><div class="table-buttons">'+['🏝','📡','⚓'].map((g,i)=>btn('box'+i,'<span class="bigicon" aria-hidden="true">'+g+'</span> Skila',i===d.box,'data-box="'+i+'" aria-label="Skila í hólf: '+label(g)+'"')).join('')+'</div>';
+ }
+ return{path:'📁 Möppur  ·  ⬇ Niðurhal  ·  📎 Skil',title:tit,instruction,hint,html:mainGoal+content+'<p class="small muted">Æfing: engar skrár eru sóttar eða sendar úr tækinu.</p>',
+ bind(){
+  const set=(v,id)=>{s.view=v;r.message='';rerender(id)};
+  on('[data-folder]',b=>{s.folder=+b.dataset.folder;s.sub=r.l?-1:0;set(r.l?'sub':'list',r.l?'sub0':'parentList')});
+  on('[data-sub]',b=>{s.sub=+b.dataset.sub;set('list','parentList')});
+  bound('parentFolder',()=>set('folders','folder'+s.folder));bound('parentList',()=>set(r.l?'sub':'folders',r.l?'sub'+s.sub:'folder'+s.folder));
+  on('[data-pick]',b=>{s.selected=list.findIndex(f=>f.uid===b.dataset.pick);set('preview','download')});
+  bound('previewBack',()=>set('list','pick'+sel.uid));
+  bound('download',()=>{if(sel?.uid!==target.uid){again('Þetta er ekki rétta skráin. Farðu til baka og athugaðu möppu, mynd og númer.');return} s.downloaded=true;set('downloaded','downloads')});
+  bound('downloads',()=>set('tray',r.l?'filter':'tray'+target.uid));
+  bound('filter',()=>{s.filter=!s.filter;rerender('filter')});
+  on('[data-tray]',b=>{s.chosen=d.tray.findIndex(f=>f.uid===b.dataset.tray);set('attach','attach')});
+  bound('trayBack',()=>set('tray','tray'+chosen.uid));
+  bound('attach',()=>{if(chosen?.uid!==target.uid){again('Þetta er eldri eða röng skrá. Farðu aftur í Niðurhal.');return}if(r.l===2)set('box','box0');else completed()});
+  on('[data-box]',b=>{if(+b.dataset.box===d.box)completed();else again('Prófaðu hólfið með sama tákni og fyrirmyndin.')});
+ }};
+}
+function artData(r){
+ const n=[2,3,3][r.l],pool=shuffle(symbols,seed(r)),target=Array.from({length:3},(_,i)=>i<n?i:null);
+ if(r.m>0||r.l>0){const a=shuffle(target.slice(0,n),seed(r)+793);a.forEach((v,i)=>target[i]=v)}
+ const targetSizes=[0,1,2].map(i=>i<n?(r.l===0&&r.m===0?0:(i+r.m+r.l)%3):0);
+ return {n,pool:pool.slice(0,n+(r.l?2:0)),target,targetSizes,repair:r.m===2&&(r.l>0||r.c===5)};
+}
+const sizeLabel=['Lítil','Miðlungs','Stór'];
+const iconSize=(g,z)=>'<span class="size'+z+'" aria-hidden="true">'+g+'</span><span class="visually-hidden">'+label(g)+' '+sizeLabel[z]+'</span>';
+function art(r){
+ const s=r.state,d=artData(r),match=i=>s.slots[i]===d.target[i]&&s.sizes[i]===d.targetSizes[i],next=d.target.findIndex((_,i)=>i<d.n&&!match(i));
+ const needUndo=s.repair&&s.fixed&&s.history.length>0;
+ const hint=s.repair&&!s.fixed?'Smelltu á Prófa breytingu. Svo skaltu afturkalla hana.':needUndo?'Veldu Afturkalla eða ýttu á Ctrl+Z.':next<0?'Berðu saman við sýnidæmið og ýttu á Athuga.':s.slots[next]!==d.target[next]?'Veldu '+label(d.pool[d.target[next]])+' og færðu í reit '+(next+1)+'.':'Veldu reit '+(next+1)+' og stilltu stærð: '+sizeLabel[d.targetSizes[next]]+'.';
+ const drawings=(arr,sz)=>arr.slice(0,d.n).map((v,i)=>'<span class="slot '+(arr===s.slots&&match(i)?'matches':'')+'" '+(arr===s.slots?'data-zone="'+i+'"':'')+'><small>'+ (i+1)+'</small>'+
+  (arr===s.slots?btn('slot'+i,v===null?'＋':iconSize(d.pool[v],sz[i]),next===i,'data-slot="'+i+'" aria-label="Reitur '+(i+1)+(v===null?', auður':', '+label(d.pool[v])+' '+sizeLabel[sz[i]])+'"'):(v===null?'＋':iconSize(d.pool[v],sz[i])))+'</span>').join('');
+ const workspace='<div class="layout-grid"><div><h3>🎯 Fyrirmynd</h3><div class="board" style="grid-template-columns:repeat('+d.n+',minmax(0,1fr))">'+drawings(d.target,d.targetSizes)+'</div></div><div><h3>🖼 Þín mynd</h3><div class="board" style="grid-template-columns:repeat('+d.n+',minmax(0,1fr))">'+drawings(s.slots,s.sizes)+'</div></div></div>';
+ const palette=s.repair?'':'<div class="foot"><div class="options" aria-label="Myndir">'+d.pool.map((g,i)=>btn('art'+i,'<span class="bigicon" aria-hidden="true">'+g+'</span>',next>=0&&d.target[next]===i&&s.slots[next]!==i,'data-art="'+i+'" aria-label="Velja '+label(g)+'" aria-pressed="'+(s.selected===i)+'" class="'+(s.selected===i?'selected':'')+'"')).join('')+'</div></div>';
+ const resize=s.resize!==false&&!needUndo&&s.slots[s.resize]!==null?'<div class="mock-file" style="margin-top:.65rem"><strong>Reitur '+(s.resize+1)+' · Stærð</strong><div class="options">'+sizeLabel.map((n,i)=>btn('sz'+i,'<span aria-hidden="true" class="size'+i+'">■</span> '+n,next===s.resize&&i===d.targetSizes[next],'data-size="'+i+'" aria-pressed="'+(s.sizes[s.resize]===i)+'"')).join('')+'</div></div>':'';
+ return{path:'✥ Færa  ·  ⤢ Stækka  ·  ↶ Afturkalla',title:s.repair?'Lagaðu skemmd með Afturkalla':'Settu myndirnar upp eins og á fyrirmyndinni',
+ instruction:s.repair?'Prófaðu breytingu. Notaðu svo Afturkalla (Ctrl+Z) þar til myndin er eins og áður.':'Dragðu myndir í reiti, eða veldu mynd og veldu reit. Smelltu aftur á mynd í reit til að breyta stærð.',
+ hint,html:workspace+palette+resize+'<div class="foot">'+(s.repair?btn('glitch','⚠ Prófa breytingu',!s.fixed,s.fixed?'disabled':''):'')+
+ btn('undo','↶ Afturkalla',needUndo,s.history.length?'':'disabled')+btn('artCheck','✓ Athuga',next<0&&(!s.repair||s.fixed&&!s.history.length))+'</div>',
+ bind(){
+  const before=()=>{s.history.push({slots:s.slots.slice(),sizes:s.sizes.slice()});if(s.history.length>30)s.history.shift()};
+  const place=(i,v,from=-1)=>{if(s.repair||(!Number.isInteger(v))||v<0||v>=d.pool.length)return;before();if(from>=0&&from!==i){[s.slots[from],s.slots[i]]=[s.slots[i],s.slots[from]];[s.sizes[from],s.sizes[i]]=[s.sizes[i],s.sizes[from]]}else{s.slots[i]=v;s.sizes[i]=0}s.selected=-1;s.resize=i;r.message='';rerender('slot'+i)};
+  on('[data-art]',b=>{s.selected=+b.dataset.art;s.resize=false;r.message='';rerender(b.id);flash('✓ Mynd valin. Veldu reit.')});
+  on('[data-slot]',b=>{const i=+b.dataset.slot;if(s.selected>=0){place(i,s.selected);return}if(s.slots[i]!==null&&!s.repair){s.resize=i;r.message='';rerender('sz'+s.sizes[i])}});
+  on('[data-size]',b=>{const i=+b.dataset.size;if(s.sizes[s.resize]!==i){before();s.sizes[s.resize]=i;r.message='';rerender('sz'+i)}});
+  if(!s.repair){
+   root.querySelectorAll('[data-art],[data-slot]').forEach(b=>{
+    b.classList.add('drag-token');
+    b.addEventListener('pointerdown',e=>{
+     if(e.button!==0||!e.isPrimary)return;
+     const from=b.dataset.slot===undefined?-1:+b.dataset.slot,v=from<0?+b.dataset.art:s.slots[from];
+     if(v===null)return;
+     const x=e.clientX,y=e.clientY,pid=e.pointerId;let token=null,over=null;
+     b.setPointerCapture(pid);
+     const clear=()=>{token?.remove();over?.classList.remove('over');b.removeEventListener('pointermove',move);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',clear)};
+     const zone=ev=>document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-zone]');
+     const move=ev=>{
+      if(ev.pointerId!==pid)return;
+      if(!token){if(Math.hypot(ev.clientX-x,ev.clientY-y)<8)return;token=document.createElement('div');token.className='drag-ghost';token.setAttribute('aria-hidden','true');token.textContent=d.pool[v];document.body.append(token)}
+      token.style.left=ev.clientX+'px';token.style.top=ev.clientY+'px';
+      const z=zone(ev);if(z!==over){over?.classList.remove('over');over=z;over?.classList.add('over')}
+     };
+     const up=ev=>{if(ev.pointerId!==pid)return;const z=token?zone(ev):null,moved=!!token;clear();if(!moved)return;ev.preventDefault();b.addEventListener('click',q=>q.stopImmediatePropagation(),{capture:true,once:true});if(z)place(+z.dataset.zone,v,from);else setTimeout(()=>{if(document.contains(b))rerender(b.id)},0)};
+     b.addEventListener('pointermove',move);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',clear);
+    });
+   });
+  }
+  bound('glitch',()=>{if(s.fixed)return;before();[s.slots[0],s.slots[1]]=[s.slots[1],s.slots[0]];if(r.l===2){before();s.sizes[d.n-1]=(s.sizes[d.n-1]+1)%3;}s.fixed=true;rerender('undo');flash('Myndin breyttist. Prófaðu að afturkalla.')});
+  bound('undo',()=>{const prev=s.history.pop();if(!prev)return;s.slots=prev.slots;s.sizes=prev.sizes;r.message='';rerender(s.history.length?'undo':'artCheck');flash('✓ Ein breyting afturkölluð.')});
+  bound('artCheck',()=>{if(s.repair&&!s.fixed){again('Prófaðu breytingu fyrst.');return}if(next>=0||needUndo){again('Einn eða fleiri reitir passa ekki enn. Athugaðu líka stærð.');return}completed()});
+ }};
+}
+document.addEventListener('keydown',e=>{if(save.view==='play'&&save.current&&scenario(save.current)==='art'&&!dialog.open&&(e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='z'){e.preventDefault();get('undo')?.click()}});
+function mediaData(r){
+ const l=r.l,m=r.m,n=[12,18,26][l],num=l+1,seed0=seed(r),palette=shuffle(symbols,seed0),pool=palette.slice(0,l+6);
+ const frames=Array.from({length:n},(_,i)=>({g:pool[(i*5+m*2)%pool.length],b:String((i+m)%4+1)}));
+ const targets=Array.from({length:num},(_,i)=>({idx:3+Math.floor((n-6)*i/Math.max(1,num-1))+m,g:palette[pool.length+i],b:String((i+2*m)%4+1)}));
+ targets.forEach((p,i)=>{frames[p.idx]=p;if(l)frames[p.idx-1]={g:p.g,b:p.b==='4'?'1':'4'};if(l===2)frames[(p.idx+1)%n]={g:p.g,b:p.b==='3'?'1':'3'}});
+ return{frames,targets,n}
+}
+function media(r){
+ const s=r.state,d=mediaData(r),wanted=d.targets[Math.min(s.captured,d.targets.length-1)];
+ const stamp=i=>String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%60).padStart(2,'0');
+ const ini=d.frames[s.pos];
+ return{path:'▶ Spila  ·  ⏸ Hlé  ·  🎞 Fanga ramma',title:'Finndu rammann á tímalínunni',
+ instruction:'Færðu sleðann eða spilaðu. Stöðvaðu á sömu mynd og merki og ýttu á myndavélina.',
+ hint:'Leitaðu að '+label(wanted.g)+' og merki '+wanted.b+'. '+(r.l===0?'Prófaðu að færa sleðann að '+stamp(wanted.idx)+'.':'Svipaður rammi getur verið rétt hjá.'),
+ html:goals([[wanted.g,wanted.b]])+'<div class="record">✓ '+s.captured+' / '+d.targets.length+'</div>'+
+ '<div class="frame"><div id="frameNow" class="bigicon" role="img" aria-label="'+label(ini.g)+'">'+ini.g+'</div><span class="frame-badge" id="frameBadge">'+ini.b+'</span></div>'+
+ '<div class="slider"><label class="visually-hidden" for="seek">Tímalína</label><span id="timeNow">'+stamp(s.pos)+'</span><input id="seek" type="range" min="0" max="'+(d.n-1)+'" value="'+s.pos+'" data-hint aria-valuetext="'+stamp(s.pos)+'"><span>'+stamp(d.n-1)+'</span></div>'+
+ '<div class="options">'+btn('playMedia','▶ Spila',false,'aria-pressed="false"')+btn('pauseMedia','⏸ Hlé',false,'aria-pressed="true"')+btn('prevFrame','−1',false,'aria-label="Fara einn ramma aftur"')+btn('nextFrame','+1',false,'aria-label="Fara einn ramma áfram"')+btn('capture','📷 Fanga ramma')+'</div>',
+ bind(){
+  const indicator=playing=>{get('playMedia').setAttribute('aria-pressed',String(playing));get('pauseMedia').setAttribute('aria-pressed',String(!playing));get('playMedia').classList.toggle('selected',playing);get('pauseMedia').classList.toggle('selected',!playing)};
+  const set=i=>{s.pos=Math.max(0,Math.min(d.n-1,i));const f=d.frames[s.pos];get('frameNow').textContent=f.g;get('frameNow').setAttribute('aria-label',label(f.g));get('frameBadge').textContent=f.b;get('timeNow').textContent=stamp(s.pos);get('seek').value=s.pos;get('seek').setAttribute('aria-valuetext',stamp(s.pos)+', '+label(f.g)+' '+f.b);persist()};
+  const pause=()=>{haltMedia();indicator(false)};
+  get('seek').oninput=e=>{pause();set(+e.target.value)};
+  bound('prevFrame',()=>{pause();set(s.pos-1)});bound('nextFrame',()=>{pause();set(s.pos+1)});
+  bound('pauseMedia',()=>{pause();flash('⏸ Hlé')});
+  bound('playMedia',()=>{if(mediaTimer)return;if(s.pos===d.n-1)set(0);indicator(true);flash('▶ Spilun');mediaTimer=setInterval(()=>{if(s.pos>=d.n-1){pause();return}set(s.pos+1);if(s.pos===d.n-1)pause()},1050)});
+  bound('capture',()=>{if(mediaTimer){again('Settu fyrst á hlé.');return}if(s.pos!==wanted.idx){again('Berðu mynd og merki saman við fyrirmyndina.');return}if(++s.captured===d.targets.length){completed();return}r.message='';rerender('seek');flash('✓ Rammi vistaður. Finndu næsta.')});
+ }};
+}
+const safety=[
+ [
+  {kind:'secret',icons:'👤 ❔   💬 🔑',text:'Óþekktur sendandi biður um lykilorð.',answer:'help',why:'Lykilorð eru einkamál. Stoppaðu og spurðu traustan fullorðinn.'},
+  {kind:'normal',icons:'👩‍🏫 ✓   💬 🖼',text:'Kennarinn biður um æfingamynd sem inniheldur engar upplýsingar um þig.',answer:'send',why:'Þú þekkir viðtakandann og myndin er ætluð í verkefnið.'},
+  {kind:'secret',icons:'👤 ❔   💬 🪪',text:'Ókunnugur biður um fullt nafn og kennitölu til að sækja verðlaun.',answer:'help',why:'Sendu ekki einkaupplýsingar til óþekkts aðila.'}
+ ],
+ [
+  {kind:'secret',icons:'🎁 ❔   🔗',text:'Óvænt gjöf birtist og þú átt að opna óþekktan hlekk.',answer:'help',why:'Ekki opna hlekkinn. Spurðu fullorðinn sem þú treystir.'},
+  {kind:'recipient',icons:'🖼   📎   👩‍🏫',text:'Kennarinn biður þig um að senda verkefnismynd. Athugaðu fyrst viðtakandann.',answer:'teacher',why:'Sendu verkefnið til ætlaðs viðtakanda, ekki í hópspjall.'},
+  {kind:'source',icons:'🌉   ✅ ❔',text:'Spjallboð segir að brúin sé opin. Kannaðu kort eyjunnar.',answer:'no',target:'🌉',claim:'✅',truth:'⛔',why:'Á kortinu er brúin merkt lokuð.'}
+ ],
+ [
+  {kind:'source',icons:'⚓   ✅ ❔',text:'Spjallboð segir að höfnin sé opin. Athugaðu opinberu stöðutöfluna.',answer:'yes',target:'⚓',claim:'✅',truth:'✅',why:'Taflan sýnir höfnina opna.'},
+  {kind:'source',icons:'🔋   ✅ ❔',text:'Boð segir að rafhlaða vitans sé tilbúin. Athugaðu viðgerðarskýrsluna.',answer:'no',target:'🔋',claim:'✅',truth:'⛔',why:'Viðgerðarskýrslan segir að rafhlaðan sé ekki tilbúin.'},
+  {kind:'source',icons:'🛟   ✅ ❔',text:'Boð segir að björgunarstöðin sé opin. Athugaðu hvort það kemur fram í stöðutöflunni.',answer:'unknown',target:'🛟',claim:'✅',truth:'—',why:'Björgunarstöðin er ekki á töflunni. Það þýðir ekki að hún sé lokuð.'}
+ ]
+];
+function safeData(r){
+ const a=safety[r.l][r.m], correct=(r.m+r.l+1)%3;
+ const records=shuffle(['⚓','🔋','🌉','🛟'].filter(g=>g!==a.target).map((g,i)=>[g,i%2?'✅':'⛔']).concat(a.truth&&a.truth!=='—'?[[a.target,a.truth]]:[]),seed(r));
+ return {...a,correct,records};
+}
+const safeChoices={help:['🛑','Stöðva og spyrja'],send:['📤','Senda'],teacher:['👩‍🏫','Kennarinn'],group:['👥','Allur hópurinn'],stranger:['👤','Óþekktur viðtakandi'],yes:['✅','Staðfest'],no:['⛔','Stangast á'],unknown:['❔','Finnst ekki'],open:['🔗','Opna hlekk']};
+function safe(r){
+ const s=r.state,d=safeData(r),choice=(k)=>btn('answer'+k,'<span class="bigicon" aria-hidden="true">'+safeChoices[k][0]+'</span> '+safeChoices[k][1],k===d.answer,'data-answer="'+k+'"');
+ const msg='<div class="safety-card"><div class="bigicon" aria-hidden="true">'+d.icons+'</div><p class="first">'+esc(d.text)+'</p></div>';
+ let html='',title='',instruction='',hint='';
+ if(s.phase===2){title='Rétt val';instruction=d.why;hint='Veldu Staðfesta til að halda áfram.';html=msg+'<div class="safety-card">✓ '+esc(d.why)+'</div>'+btn('safeNext','✓ Staðfesta',true)}
+ else if(d.kind==='source'){
+  title=s.verified?'Berðu fullyrðinguna saman við heimildina':'Skoðaðu heimild áður en þú svarar';
+  instruction=s.verified?'Passar merkið við það sem stendur í heimildinni?':'Veldu staðinn þar sem staðan er skráð, ekki spjall eða auglýsingu.';
+  hint=s.verified?'Finndu sama tákn og er á skilaboðunum. Ef táknið er ekki í töflunni, veldu Finnst ekki.':'Leitaðu að heimild með skjali eða stöðutöflu.';
+  const candidates=['📣 Auglýsing','💬 Spjall','📋 Stöðutafla'];[candidates[2],candidates[d.correct]]=[candidates[d.correct],candidates[2]];
+  const read=s.open<0?'':s.verified?'<div class="safety-card"><h3>📋 Stöðutafla eyjunnar</h3><div class="options">'+d.records.map(([g,v])=>tag(g,v)).join('')+'</div></div>':'<p class="safety-card">ℹ Hér er ekki skráð staða. Prófaðu aðra heimild.</p>';
+  html=msg+goals([[d.target,d.claim]])+'<div class="choice-row">'+candidates.map((v,i)=>btn('source'+i,v,i===d.correct&&!s.verified,'data-source="'+i+'" aria-pressed="'+(i===s.open)+'"')).join('')+'</div>'+read+(s.verified?'<div class="choice-row">'+['yes','no','unknown'].map(choice).join('')+'</div>':'')
+ }else{
+  title=d.kind==='recipient'?'Athugaðu viðtakandann':'Veldu öruggt næsta skref';instruction='Skoðaðu táknin í skilaboðunum áður en þú velur.';
+  hint=d.kind==='recipient'?'Veldu þann eina sem á að fá verkefnið.':d.answer==='help'?'Stoppaðu ef boðin biðja um leyndarmál eða koma frá ókunnum.':'Þekktur kennari og ópersónuleg æfingamynd.';
+  const choices=d.kind==='recipient'?['teacher','group','stranger']:r.l===0?['help','send']:['open','help','send'];
+  html=msg+'<div class="choice-row">'+shuffle(choices,seed(r)).map(choice).join('')+'</div>';
+ }
+ return{path:'🛑 Stoppa  ·  🔍 Skoða  ·  🛡 Velja',title,instruction:instruction+(s.phase!==2?' '+d.text:''),hint,html,bind(){
+  on('[data-source]',b=>{s.open=+b.dataset.source;s.verified=s.open===d.correct;r.message='';rerender(s.verified?'answeryes':b.id)});
+  on('[data-answer]',b=>{if(b.dataset.answer!==d.answer){again('Skoðaðu merkin aftur. Þú mátt nota vísbendingu.');return}s.phase=2;r.message='';rerender('safeNext')});
+  bound('safeNext',completed);
+ }};
+}
+function copyData(r){
+ const g=shuffle(symbols,seed(r)+71),n=[4,6,8][r.l],required=[1,2,3][r.l];
+ const items=Array.from({length:n},(_,i)=>({g:g[i%(n-1)],b:letters[(i+r.m+2)%letters.length]}));
+ const targets=shuffle(Array.from({length:n},(_,i)=>i),seed(r)+271).slice(0,required);
+ if(r.l>0){
+  const i=items.findIndex((_,j)=>!targets.includes(j));
+  items[i].g=items[targets[0]].g;
+ }
+ return {items,targets};
+}
+function copy(r){
+ const s=r.state,d=copyData(r),wanted=d.targets[s.active],cur=d.items[wanted];
+ const isMatch=d.targets.every((n,i)=>s.pasted[i]===n);
+ const paste=()=>{if(s.clip<0){again('Afritaðu merki fyrst.');return}s.pasted[s.active]=s.clip;if(s.clip===wanted){const i=d.targets.findIndex((t,j)=>s.pasted[j]!==t);if(i>=0)s.active=i}r.message='';rerender('paste');flash('✓ Merki límt við skýrsluna.')};
+ const take=()=>{if(s.selected<0){again('Veldu merki til að afrita.');return}s.clip=s.selected;r.message='';rerender('paste');flash('✓ Afrit tilbúið. Nú má líma.')};
+ return {path:'▤ Velja  ·  ⧉ Afrita  ·  ▣ Líma',title:'Afritaðu merki á viðgerðarskýrsluna',instruction:'Veldu merkið. Afritaðu og límdu í réttan reit. Þú mátt nota hnappana eða Ctrl+C og Ctrl+V.',hint:isMatch?'Veldu Athuga skýrslu.':s.selected!==wanted?'Veldu '+label(cur.g)+' og '+cur.b+'.':s.clip!==wanted?'Veldu Afrita.':'Veldu Líma í valinn reit.',
+ html:goals(d.targets.map(i=>[d.items[i].g,d.items[i].b]))+'<div id="copyArea" tabindex="-1"><p class="small">Æfing: Afritið geymist í leiknum, ekki í öðrum forritum.</p><div class="table-buttons">'+d.items.map((v,i)=>btn('copyItem'+i,v.g+' <strong>'+v.b+'</strong>',i===wanted&&s.selected!==wanted,'data-copy="'+i+'" aria-pressed="'+(s.selected===i)+'" aria-label="'+label(v.g)+' '+v.b+'"')).join('')+'</div><div class="foot">'+btn('copyTake','⧉ Afrita',s.selected===wanted&&s.clip!==wanted)+btn('paste','▣ Líma',s.selected===wanted&&s.clip===wanted)+'</div><h3 style="margin-top:.8rem">📋 Skýrsla</h3><div class="options">'+d.targets.map((_,i)=>{const p=d.items[s.pasted[i]];return btn('copySlot'+i,(i+1)+' · '+(p?p.g+' '+p.b:'□'),false,'aria-pressed="'+(s.active===i)+'" data-copy-slot="'+i+'"')}).join('')+'</div><div class="foot">'+btn('copyCheck','✓ Athuga skýrslu',isMatch)+'</div></div>',
+ bind(){
+  on('[data-copy]',b=>{s.selected=+b.dataset.copy;r.message='';rerender(b.id)});
+  on('[data-copy-slot]',b=>{s.active=+b.dataset.copySlot;r.message='';rerender(b.id)});
+  bound('copyTake',take);bound('paste',paste);bound('copyCheck',()=>isMatch?completed():again('Athugaðu tákn, merki og röð í skýrslunni.'));
+  get('copyArea').addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.shiftKey)return;if(e.code==='KeyC'||e.key.toLowerCase()==='c'){e.preventDefault();take()}else if(e.code==='KeyV'||e.key.toLowerCase()==='v'){e.preventDefault();paste()}},true);
+  get('copyArea').addEventListener('copy',e=>{e.preventDefault();take()});
+  get('copyArea').addEventListener('paste',e=>{e.preventDefault();paste()})
+ }};
+}
+const games={dock,files,art,media,safe,copy};
+paint();
+</script>
+</body>
+</html>
