@@ -55,19 +55,19 @@ function tutorialDraw(focus=true){
  '<p class="demo-msg" id="demoMsg" role="status">'+(t.done?'✓ '+esc(s.done):'')+'</p><div class="actions demo-nav">'+btn('demoTalk','🔊 Hlusta')+(t.i?btn('demoPrev','↶ Fyrra skref'):'')+btn('dialogClose','Loka')+btn('demoNext','✓ Næsta skref',false,t.done?'':'disabled')+'</div>');
  const update=(value)=>{
   if(t.done)return;
-  if(!lessonAccept(s,value)){get('demoMsg').textContent='Prófaðu aftur. Skoðaðu fyrirmyndina og fyrirmælin.';return;}
-  t.done=true;get('demoMsg').textContent='✓ '+s.done;const n=get('demoNext');n.disabled=false;n.focus();
+  if(!lessonAccept(s,value)){get('demoMsg').textContent=tr('Prófaðu aftur. Skoðaðu fyrirmyndina og fyrirmælin.');return;}
+  t.done=true;get('demoMsg').textContent=tr('✓ '+s.done);const n=get('demoNext');n.disabled=false;n.focus();
  };
  if(s.options)s.options.forEach((_,i)=>bound(id(i),()=>update(i)));
- bound('demoFish',()=>{t.selected=true;get('demoFish').setAttribute('aria-pressed','true');get('demoSlot').focus();get('demoMsg').textContent='Mynd valin.'});
- bound('demoSlot',()=>{if(!t.selected){update(false);return}get('demoSlot').textContent='🐟 Mynd í reit';update(true)});
+ bound('demoFish',()=>{t.selected=true;get('demoFish').setAttribute('aria-pressed','true');get('demoSlot').focus();get('demoMsg').textContent=tr('Mynd valin.')});
+ bound('demoSlot',()=>{if(!t.selected){update(false);return}get('demoSlot').textContent=tr('🐟 Mynd í reit');update(true)});
  bound('demoStar',()=>update(true));
  if(get('demoSeek')){
   const f=get('demoFrame'),seek=get('demoSeek'),frames=['⚓','🐟','🌙','⭐','💡'];
-  seek.oninput=()=>{f.textContent=frames[+seek.value];seek.setAttribute('aria-valuetext',label(frames[+seek.value]))};
+  seek.oninput=()=>{f.textContent=frames[+seek.value];seek.setAttribute('aria-valuetext',tr(label(frames[+seek.value])))};
   bound('demoCapture',()=>update(+seek.value));
  }
- bound('demoTalk',()=>{const v=window.speechSynthesis?.getVoices().some(v=>/^is([-_]|$)/i.test(v.lang));if(v)say(s.action);else get('demoMsg').textContent='Íslensk rödd fannst ekki í tækinu.'});
+ bound('demoTalk',()=>say(s.action));
  const step=(delta)=>{stopAudio();t.i+=delta;t.done=false;t.selected=false;tutorialDraw()};
  bound('demoPrev',()=>step(-1));bound('demoNext',()=>{if(t.done)step(1)});
  const title=get('demoTitle');title.tabIndex=-1;if(focus)title.focus();

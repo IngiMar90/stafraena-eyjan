@@ -17,7 +17,7 @@ function labDraw(focus){
  const heading='<div class="demo-top">'+sprite('workshop','📁')+'<div><p class="eyebrow">Aukaæfing án stiga</p><h2 id="'+labelId+'">'+title+'</h2><p class="small">'+(d?d.skill:'Æfðu að nefna, færa og varðveita skrár.')+'</p></div></div>';
  if(!d){modal(heading+'<div class="file-lab-levels">'+fileLabs.map((s,i)=>btn('labLevel'+i,'<span class="bigicon" aria-hidden="true">'+s.icon+'</span> '+levels[i][1]+': '+s.title)).join('')+'</div><div class="actions">'+btn('dialogClose','Til baka')+'</div>');fileLabs.forEach((_,i)=>bound('labLevel'+i,()=>workshop(i)));get(labelId).tabIndex=-1;get(labelId).focus();return}
  const done=()=>{x.done=true;x.msg='';labDraw(labelId)};
- const warn=t=>{x.msg=t;const el=get('labMessage');if(el)el.textContent=t};
+ const warn=t=>{x.msg=t;const el=get('labMessage');if(el)el.textContent=tr(t)};
  const requireSelected=()=>{
   if(x.selected===d.id)return true;
   warn(x.selected<0?'Veldu fyrst skrána sem passar við fyrirmyndina.':'Athugaðu mynd, skráarheiti og endinguna .png.');return false;
@@ -36,7 +36,7 @@ function labDraw(focus){
  } else {
   html+='<div class="demo-goal"><span>Fyrirmynd</span><strong aria-hidden="true">'+d.img+'</strong><span><b>'+d.goal+'.png</b>'+(x.level>0?'<br>📁 '+d.folder:'')+'</span></div>';
   if(x.phase==='rename'){
-   html+='<form id="labRenameForm"><label for="labName">Nýtt nafn (án endingar)</label><div class="actions"><input id="labName" type="text" size="13" maxlength="24" autocomplete="off" spellcheck="false" value="mynd-07"><b>.png</b></div><p class="small">Skrifaðu <b>kort</b>. Endingunni .png er haldið.</p><div class="actions"><button type="submit" id="labNameSave">✓ Vista nafn</button>'+btn('labBack','↶ Hætta við')+'</div></form>';
+   html+='<form id="labRenameForm"><label for="labName">Nýtt nafn (án endingar)</label><div class="actions"><input id="labName" type="text" size="13" maxlength="24" autocomplete="off" spellcheck="false" value="mynd-07"><b>.png</b></div><p class="small">Notaðu heitið kort. Endingunni .png er haldið.</p><div class="actions"><button type="submit" id="labNameSave">✓ Vista nafn</button>'+btn('labBack','↶ Hætta við')+'</div></form>';
   }else if(x.phase==='collision'){
    html+='<section class="safety-card"><h3>Tvær skrár heita viti.png</h3><p>Þú mátt ekki skrifa yfir skjalið sem er þegar í möppunni. Hvað heldur báðum?</p><div class="choice-row">'+btn('labReplace','⚠ Skipta út')+btn('labKeep','＋ Geyma báðar')+btn('labBack','↶ Fara til baka')+'</div></section>';
   }else{

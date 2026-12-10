@@ -173,7 +173,7 @@ function media(r){
  '<div class="options">'+btn('playMedia','▶ Spila',false,'aria-pressed="false"')+btn('pauseMedia','⏸ Hlé',false,'aria-pressed="true"')+btn('prevFrame','−1',false,'aria-label="Fara einn ramma aftur"')+btn('nextFrame','+1',false,'aria-label="Fara einn ramma áfram"')+btn('capture','📷 Fanga ramma')+'</div>',
  bind(){
   const indicator=playing=>{get('playMedia').setAttribute('aria-pressed',String(playing));get('pauseMedia').setAttribute('aria-pressed',String(!playing));get('playMedia').classList.toggle('selected',playing);get('pauseMedia').classList.toggle('selected',!playing)};
-  const set=i=>{s.pos=Math.max(0,Math.min(d.n-1,i));const f=d.frames[s.pos];get('frameNow').textContent=f.g;get('frameNow').setAttribute('aria-label',label(f.g));get('frameBadge').textContent=f.b;get('timeNow').textContent=stamp(s.pos);get('seek').value=s.pos;get('seek').setAttribute('aria-valuetext',stamp(s.pos)+', '+label(f.g)+' '+f.b);persist()};
+  const set=i=>{s.pos=Math.max(0,Math.min(d.n-1,i));const f=d.frames[s.pos];get('frameNow').textContent=f.g;get('frameNow').setAttribute('aria-label',tr(label(f.g)));get('frameBadge').textContent=f.b;get('timeNow').textContent=stamp(s.pos);get('seek').value=s.pos;get('seek').setAttribute('aria-valuetext',stamp(s.pos)+', '+label(f.g)+' '+f.b);persist()};
   const pause=()=>{haltMedia();indicator(false)};
   get('seek').oninput=e=>{pause();set(+e.target.value)};
   bound('prevFrame',()=>{pause();set(s.pos-1)});bound('nextFrame',()=>{pause();set(s.pos+1)});
@@ -256,4 +256,4 @@ function copy(r){
  }};
 }
 const games={dock,files,art,media,safe,copy};
-paint();
+drawLanguage();paint();

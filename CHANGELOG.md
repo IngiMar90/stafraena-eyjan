@@ -1,5 +1,9 @@
 # Þróun Stafrænu eyjunnar
 
+## Íslenska · English · Polski
+
+- Veldu tungumál efst í leiknum. Verkefni, kennsludæmi, vísbendingar, svör og upplestur fylgja valinu. Framvinda og æfingaskráarheiti haldast óbreytt.
+
 ## Færsla án dráttar
 
 - Mynd í reit má færa með hnappi og vali á nýjum reit. Stærðin helst og Ctrl+Z gengur til baka.

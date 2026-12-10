@@ -27,11 +27,14 @@ main{max-width:1180px;margin:auto;padding:1rem 1.2rem 2rem}.hero{border:2px soli
 @media(prefers-reduced-motion:reduce){.beacon-new svg{animation:none}}
 @media(max-width:420px){.part-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .slot.move-source{outline:3px solid #145f70;outline-offset:2px}.move-prompt{margin:.65rem 0}
+.language-bar{max-width:1180px;margin:.5rem auto 0;padding:0 1.2rem;display:flex;gap:.4rem;flex-wrap:wrap}.language-bar button{min-height:44px;padding:.3rem .75rem;font-size:.95rem}.language-bar button[aria-pressed=true]{background:#ffcf70;border-color:#102d34}
+@media(max-width:540px){.language-bar{padding:0 .65rem}.language-bar button{padding:.25rem .53rem}}
 @media print{.top,.foot{display:none}main{max-width:none}}
 </style>
 </head>
 <body>
 <header class="top"><button id="home" class="brand" type="button">🏝 Stafræna eyjan</button><div class="tools"><button id="pause" type="button" aria-label="Taka pásu">⏸ Pása</button><button id="full" type="button" aria-label="Heilskjár">⛶ <span>Heilskjár</span></button><button id="settings" type="button">⚙ Stillingar</button></div></header>
+<nav class="language-bar" id="languages" aria-label="Tungumál"><button id="language-is" type="button" lang="is" aria-pressed="true">Íslenska</button><button id="language-en" type="button" lang="en" aria-pressed="false">English</button><button id="language-pl" type="button" lang="pl" aria-pressed="false">Polski</button></nav>
 <main id="root" tabindex="-1"></main>
 <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 <dialog id="dialog" aria-label="Stillingar og upplýsingar"></dialog>

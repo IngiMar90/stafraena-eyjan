@@ -162,6 +162,26 @@ for(let c=0;c<6;c++){
 }
 assert.equal(demoCount,17);
 assert.equal(JSON.stringify(save),pristine);
+// Language switches repaint presentation but keep mission state and marks unchanged.
+const beforeLanguage=JSON.stringify(save);
+const oldView=save.view;
+chooseLanguage('en');
+assert.equal(document.documentElement.attrs.lang,'en');
+assert.equal(get('language-en').attrs['aria-pressed'],'true');
+assert.equal(tr('✓ Mynd valin. Veldu reit.'),'✓ Picture selected. Choose a slot.');
+assert.equal(tr('kort.png'),'kort.png');
+assert.equal(tr('Verkefni 1, núverandi'),'Mission 1, current');
+chooseLanguage('pl');
+assert.equal(localStorage.getItem(languageStorage),'pl');
+assert.equal(document.documentElement.attrs.lang,'pl');
+assert.equal(tr('Hengdu réttu skrána við'),'Dołącz właściwy plik');
+const text={nodeType:3,nodeValue:'✓ Prófaðu aftur. Skoðaðu fyrirmyndina og fyrirmælin.'};
+localize({childNodes:[text]});assert.equal(text.nodeValue,'✓ Spróbuj ponownie. Spójrz na wzór i instrukcje.');
+assert.equal(tr('Notaðu heitið kort. Endingunni .png er haldið.'),'Użyj nazwy kort. Rozszerzenie .png pozostaje bez zmian.');
+assert.equal(JSON.stringify(save),beforeLanguage);assert.equal(save.view,oldView);
+chooseLanguage('invalid');assert.equal(language,'pl');
+chooseLanguage('is');assert.equal(tr('Verkefni 1'),'Verkefni 1');
+console.log('PASS: switching all three languages, local persistence, unchanged progress and filenames');
 const untouched=JSON.stringify(save);
 workshop();
 assert(dialog.innerHTML.includes('Skráaverkstæðið'));
